@@ -2,6 +2,7 @@
 title: useEffect
 description: レンダリングの後に「外の世界」と同期する処理を書くフック。
 tags: [react, hooks]
+created: 2026-12-14
 updated: 2026-12-14
 ---
 

@@ -2,6 +2,7 @@
 title: useState
 description: コンポーネントに「覚えておく値（状態）」を持たせるフック。
 tags: [react, hooks]
+created: 2026-12-14
 updated: 2026-12-14
 ---
 

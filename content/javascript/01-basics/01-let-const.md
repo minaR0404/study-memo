@@ -2,6 +2,7 @@
 title: let / const
 description: 変数宣言の2つのキーワード。基本はconst。
 tags: [javascript, 基礎]
+created: 2026-12-14
 updated: 2026-12-14
 ---
 

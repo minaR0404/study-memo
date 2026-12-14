@@ -2,6 +2,7 @@
 title: JSX
 description: JavaScriptの中にHTMLのようなマークアップを書ける構文。
 tags: [react, 基礎]
+created: 2026-12-14
 updated: 2026-12-14
 ---
 

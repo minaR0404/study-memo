@@ -2,6 +2,7 @@
 title: ユニオン型と絞り込み
 description: 「AまたはB」を表す型と、その中身を安全に判別する方法。
 tags: [typescript, 基礎]
+created: 2026-12-14
 updated: 2026-12-14
 ---
 

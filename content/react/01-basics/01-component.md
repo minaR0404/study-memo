@@ -2,6 +2,7 @@
 title: コンポーネント
 description: UIを部品に分けて組み立てる、Reactの基本単位。
 tags: [react, 基礎]
+created: 2026-12-14
 updated: 2026-12-14
 ---
 

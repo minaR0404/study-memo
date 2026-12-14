@@ -2,6 +2,7 @@
 title: 型注釈と型推論
 description: 型を書く場所と、書かなくても推論してくれる場所。
 tags: [typescript, 基礎]
+created: 2026-12-14
 updated: 2026-12-14
 ---
 

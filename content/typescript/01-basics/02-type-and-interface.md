@@ -2,6 +2,7 @@
 title: type と interface
 description: オブジェクトの形に名前を付ける2つの方法。
 tags: [typescript, 基礎]
+created: 2026-12-14
 updated: 2026-12-14
 ---
 

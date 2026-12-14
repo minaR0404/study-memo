@@ -2,6 +2,7 @@
 title: props
 description: 親コンポーネントから子コンポーネントへ値を渡す仕組み。
 tags: [react, 基礎]
+created: 2026-12-14
 updated: 2026-12-14
 ---
 
