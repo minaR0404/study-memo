@@ -1,27 +1,25 @@
 ---
 title: let / const
-description: 変数宣言の2つのキーワード。基本はconst。
-tags: [javascript, 基礎]
+description: 変数の宣言。基本は const。
+tags: [javascript]
 created: 2026-12-14
 updated: 2026-12-14
 ---
 
-## 違い
+## ポイント
 
-| | 再代入 | スコープ |
-| --- | --- | --- |
-| `const` | ❌ できない | ブロック |
-| `let` | ✅ できる | ブロック |
-| `var` | ✅ できる | 関数（**使わない**） |
+- **基本は `const`**、再代入するときだけ `let`
+- `var` は使わない
+- どちらもブロック `{}` の中だけで有効
 
-## 基本は const
-
-**基本は `const`、再代入が必要なときだけ `let`** を使います。
+## コード例
 
 ```js
 const user = { name: "Taro" };
-user.name = "Jiro"; // ✅ 中身の変更はOK
-user = {}; // ❌ 再代入はNG
+user.name = "Jiro"; // OK（中身の変更）
+user = {}; // NG（再代入）
 ```
 
-> 💡 `const` は「中身が変わらない」ではなく「**別の値を代入できない**」という意味です。
+## 注意
+
+> ⚠️ `const` は「中身が変わらない」ではなく「再代入できない」。
