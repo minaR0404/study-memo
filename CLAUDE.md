@@ -24,6 +24,8 @@ content/
 - 並び順はファイル名先頭の数字（`01-`, `02-`）で決まる。トピック直下だけは `_index.md` の `order` を使う
 - 新しいフォルダには必ず `_index.md`（title / description）を置く
 - 階層は何段でも掘れる
+- 分類に迷う知識は `content/misc/`（その他）に置く。溜まってきたらトピックとして独立させる
+- トップレベルに `history` / `api` という名前のフォルダは作らない（アプリのページと衝突する）
 
 ### ページのフォーマット
 
@@ -32,6 +34,7 @@ content/
 title: useState
 description: 一行の要約（一覧に表示される）
 tags: [react, hooks]
+created: YYYY-MM-DD   # 追加日（履歴ページに使う。一度決めたら変えない）
 updated: YYYY-MM-DD
 ---
 

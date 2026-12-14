@@ -14,6 +14,9 @@ export type Node = {
   /** 並び順 (ファイル名先頭の数字) */
   order: number;
   isDir: boolean;
+  /** 追加日 (frontmatter の created) */
+  created?: string;
+  updated?: string;
   children: Node[];
 };
 
@@ -35,6 +38,11 @@ function parseOrder(name: string): number {
 /** "01-use-state" -> "use state" (title未指定時のフォールバック) */
 function fallbackTitle(name: string): string {
   return name.replace(/^\d+[-_]/, "").replace(/[-_]/g, " ");
+}
+
+function toDate(v: unknown): string | undefined {
+  if (!v) return undefined;
+  return v instanceof Date ? v.toISOString().slice(0, 10) : String(v);
 }
 
 function readFrontmatter(file: string) {
@@ -73,6 +81,8 @@ function buildNode(absPath: string, slug: string[]): Node | null {
     description: data.description,
     order: data.order ?? parseOrder(name),
     isDir: false,
+    created: toDate(data.created),
+    updated: toDate(data.updated),
     children: [],
   };
 }
@@ -146,7 +156,7 @@ export function getDoc(tree: Node[], slug: string[]): Doc | null {
   return {
     node,
     body: content,
-    updated: data.updated ? String(data.updated instanceof Date ? data.updated.toISOString().slice(0, 10) : data.updated) : undefined,
+    updated: toDate(data.updated),
     tags: Array.isArray(data.tags) ? data.tags : [],
     headings: extractHeadings(content),
   };

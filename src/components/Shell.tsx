@@ -34,6 +34,14 @@ export function Shell({ tree, children }: { tree: Node[]; children: React.ReactN
           <div className="flex flex-1 justify-end lg:justify-start">
             <Search />
           </div>
+          <Link
+            href="/history"
+            className={`shrink-0 rounded-md px-2.5 py-1.5 text-sm hover:bg-hover ${
+              pathname === "/history" ? "font-medium text-fg" : "text-fg-2"
+            }`}
+          >
+            履歴
+          </Link>
         </div>
       </header>
 
