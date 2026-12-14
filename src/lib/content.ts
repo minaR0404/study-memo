@@ -1,0 +1,192 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import GithubSlugger from "github-slugger";
+
+const CONTENT_DIR = path.join(process.cwd(), "content");
+const INDEX_FILE = "_index.md";
+
+export type Node = {
+  /** URL用のパス配列 (例: ["react", "01-basics", "01-use-state"]) */
+  slug: string[];
+  title: string;
+  description?: string;
+  /** 並び順 (ファイル名先頭の数字) */
+  order: number;
+  isDir: boolean;
+  children: Node[];
+};
+
+export type Heading = { depth: 2 | 3; text: string; id: string };
+
+export type Doc = {
+  node: Node;
+  body: string;
+  updated?: string;
+  tags: string[];
+  headings: Heading[];
+};
+
+function parseOrder(name: string): number {
+  const m = name.match(/^(\d+)[-_]/);
+  return m ? Number(m[1]) : 9999;
+}
+
+/** "01-use-state" -> "use state" (title未指定時のフォールバック) */
+function fallbackTitle(name: string): string {
+  return name.replace(/^\d+[-_]/, "").replace(/[-_]/g, " ");
+}
+
+function readFrontmatter(file: string) {
+  const raw = fs.readFileSync(file, "utf8");
+  return matter(raw);
+}
+
+function buildNode(absPath: string, slug: string[]): Node | null {
+  const name = path.basename(absPath).replace(/\.md$/, "");
+  const stat = fs.statSync(absPath);
+
+  if (stat.isDirectory()) {
+    const indexPath = path.join(absPath, INDEX_FILE);
+    const fm = fs.existsSync(indexPath) ? readFrontmatter(indexPath).data : {};
+    const children = fs
+      .readdirSync(absPath)
+      .filter((f) => f !== INDEX_FILE && !f.startsWith("."))
+      .map((f) => buildNode(path.join(absPath, f), [...slug, f.replace(/\.md$/, "")]))
+      .filter((n): n is Node => n !== null)
+      .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "ja"));
+    return {
+      slug,
+      title: fm.title ?? fallbackTitle(name),
+      description: fm.description,
+      order: fm.order ?? parseOrder(name),
+      isDir: true,
+      children,
+    };
+  }
+
+  if (!absPath.endsWith(".md")) return null;
+  const { data } = readFrontmatter(absPath);
+  return {
+    slug,
+    title: data.title ?? fallbackTitle(name),
+    description: data.description,
+    order: data.order ?? parseOrder(name),
+    isDir: false,
+    children: [],
+  };
+}
+
+/** content/ 配下のツリー全体 (ルート直下のトピック一覧) */
+export function getTree(): Node[] {
+  if (!fs.existsSync(CONTENT_DIR)) return [];
+  const root = buildNode(CONTENT_DIR, []);
+  return root?.children ?? [];
+}
+
+export function findNode(tree: Node[], slug: string[]): Node | null {
+  let level = tree;
+  let found: Node | null = null;
+  for (const seg of slug) {
+    found = level.find((n) => n.slug[n.slug.length - 1] === seg) ?? null;
+    if (!found) return null;
+    level = found.children;
+  }
+  return found;
+}
+
+/** パンくず用: 各階層のノード */
+export function getTrail(tree: Node[], slug: string[]): Node[] {
+  const trail: Node[] = [];
+  for (let i = 1; i <= slug.length; i++) {
+    const n = findNode(tree, slug.slice(0, i));
+    if (n) trail.push(n);
+  }
+  return trail;
+}
+
+export function flattenPages(tree: Node[]): Node[] {
+  return tree.flatMap((n) => (n.isDir ? flattenPages(n.children) : [n]));
+}
+
+export function flattenAll(tree: Node[]): Node[] {
+  return tree.flatMap((n) => [n, ...flattenAll(n.children)]);
+}
+
+export function countPages(node: Node): number {
+  return node.isDir ? node.children.reduce((s, c) => s + countPages(c), 0) : 1;
+}
+
+function extractHeadings(body: string): Heading[] {
+  const slugger = new GithubSlugger();
+  const headings: Heading[] = [];
+  let inCode = false;
+  for (const line of body.split(/\r?\n/)) {
+    if (line.trimStart().startsWith("```")) inCode = !inCode;
+    if (inCode) continue;
+    const m = line.match(/^(#{2,3})\s+(.+?)\s*#*\s*$/);
+    if (m) {
+      const text = m[2].replace(/`/g, "");
+      headings.push({ depth: m[1].length as 2 | 3, text, id: slugger.slug(text) });
+    }
+  }
+  return headings;
+}
+
+export function getDoc(tree: Node[], slug: string[]): Doc | null {
+  const node = findNode(tree, slug);
+  if (!node) return null;
+  const file = node.isDir
+    ? path.join(CONTENT_DIR, ...slug, INDEX_FILE)
+    : path.join(CONTENT_DIR, ...slug) + ".md";
+  if (!fs.existsSync(file)) {
+    return { node, body: "", tags: [], headings: [] };
+  }
+  const { data, content } = readFrontmatter(file);
+  return {
+    node,
+    body: content,
+    updated: data.updated ? String(data.updated instanceof Date ? data.updated.toISOString().slice(0, 10) : data.updated) : undefined,
+    tags: Array.isArray(data.tags) ? data.tags : [],
+    headings: extractHeadings(content),
+  };
+}
+
+export type SearchEntry = {
+  href: string;
+  title: string;
+  /** 親階層のタイトル (例: ["React", "フック"]) */
+  trail: string[];
+  isDir: boolean;
+  text: string;
+};
+
+/** Markdown記法を落として検索用のプレーンテキストにする */
+function toPlain(md: string): string {
+  return md
+    .replace(/^```.*$/gm, "")
+    .replace(/[#>*_`|]/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/-{3,}/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function getSearchIndex(): SearchEntry[] {
+  const tree = getTree();
+  return flattenAll(tree).map((node) => {
+    const doc = getDoc(tree, node.slug);
+    const trail = getTrail(tree, node.slug).slice(0, -1).map((n) => n.title);
+    return {
+      href: href(node.slug),
+      title: node.title,
+      trail,
+      isDir: node.isDir,
+      text: [node.description ?? "", ...(doc?.tags ?? []), toPlain(doc?.body ?? "")].join(" "),
+    };
+  });
+}
+
+export function href(slug: string[]): string {
+  return "/" + slug.join("/");
+}
