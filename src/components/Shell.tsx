@@ -4,10 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { Node } from "@/lib/content";
-import { Sidebar } from "./Sidebar";
+import { Sidebar, type GoalSummary } from "./Sidebar";
 import { Search } from "./Search";
 
-export function Shell({ tree, children }: { tree: Node[]; children: React.ReactNode }) {
+export function Shell({
+  tree,
+  goals,
+  children,
+}: {
+  tree: Node[];
+  goals: GoalSummary[];
+  children: React.ReactNode;
+}) {
   // メニューを開いたときのパスを覚えておき、遷移したら自動で閉じる
   const [openAt, setOpenAt] = useState<string | null>(null);
   const pathname = usePathname();
@@ -34,35 +42,19 @@ export function Shell({ tree, children }: { tree: Node[]; children: React.ReactN
           <div className="flex flex-1 justify-end lg:justify-start">
             <Search />
           </div>
-          <nav className="flex shrink-0 items-center">
-            {[
-              { href: "/goals", label: "ゴール" },
-              { href: "/history", label: "履歴" },
-            ].map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`rounded-md px-2.5 py-1.5 text-sm hover:bg-hover ${
-                  pathname.startsWith(l.href) ? "font-medium text-fg" : "text-fg-2"
-                }`}
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
         </div>
       </header>
 
       <div className="flex">
         <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-72 shrink-0 overflow-y-auto border-r border-line p-4 lg:block">
-          <Sidebar tree={tree} pathname={pathname} />
+          <Sidebar tree={tree} goals={goals} pathname={pathname} />
         </aside>
 
         {open && (
           <div className="fixed inset-0 top-14 z-20 lg:hidden">
             <div className="absolute inset-0 bg-black/20" onClick={() => setOpen(false)} />
             <aside className="absolute inset-y-0 left-0 w-[80%] max-w-80 overflow-y-auto border-r border-line bg-bg p-4">
-              <Sidebar tree={tree} pathname={pathname} />
+              <Sidebar tree={tree} goals={goals} pathname={pathname} />
             </aside>
           </div>
         )}
