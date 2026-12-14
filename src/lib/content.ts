@@ -47,7 +47,13 @@ function toDate(v: unknown): string | undefined {
 
 function readFrontmatter(file: string) {
   const raw = fs.readFileSync(file, "utf8");
-  return matter(raw);
+  try {
+    return matter(raw);
+  } catch (e) {
+    // frontmatter が壊れていてもサイト全体を落とさない
+    console.error(`[content] frontmatter の解析に失敗: ${file}\n${e}`);
+    return { data: {} as Record<string, unknown>, content: raw.replace(/^---[\s\S]*?---/, "") };
+  }
 }
 
 function buildNode(absPath: string, slug: string[]): Node | null {

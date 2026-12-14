@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { flattenAll, getDoc, getTrail, getTree, href } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
 import { FolderList } from "@/components/FolderList";
+import { getGoalsForNote } from "@/lib/goals";
 
 // 全ページは generateStaticParams で事前生成されるため、instant検証は不要
 export const instant = false;
@@ -62,6 +63,15 @@ export default async function Page(props: PageProps<"/[...slug]">) {
         ) : (
           <>
             {node.description && <p className="mt-2 text-fg-2">{node.description}</p>}
+            {getGoalsForNote(href(slug)).map((g) => (
+              <Link
+                key={g.slug}
+                href={`/goals/${g.slug}`}
+                className="mt-3 mr-2 inline-block rounded border border-line px-2 py-0.5 text-xs text-fg-2 hover:bg-hover"
+              >
+                ゴール: {g.title}
+              </Link>
+            ))}
             {doc.updated && <p className="mt-2 text-xs text-muted">更新: {doc.updated}</p>}
             <div className="mt-6">
               <Markdown>{doc.body}</Markdown>

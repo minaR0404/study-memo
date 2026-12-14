@@ -34,14 +34,22 @@ export function Shell({ tree, children }: { tree: Node[]; children: React.ReactN
           <div className="flex flex-1 justify-end lg:justify-start">
             <Search />
           </div>
-          <Link
-            href="/history"
-            className={`shrink-0 rounded-md px-2.5 py-1.5 text-sm hover:bg-hover ${
-              pathname === "/history" ? "font-medium text-fg" : "text-fg-2"
-            }`}
-          >
-            履歴
-          </Link>
+          <nav className="flex shrink-0 items-center">
+            {[
+              { href: "/goals", label: "ゴール" },
+              { href: "/history", label: "履歴" },
+            ].map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`rounded-md px-2.5 py-1.5 text-sm hover:bg-hover ${
+                  pathname.startsWith(l.href) ? "font-medium text-fg" : "text-fg-2"
+                }`}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </header>
 
