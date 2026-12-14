@@ -1,0 +1,88 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { flattenAll, getDoc, getTrail, getTree, href } from "@/lib/content";
+import { Markdown } from "@/components/Markdown";
+import { FolderList } from "@/components/FolderList";
+
+// 全ページは generateStaticParams で事前生成されるため、instant検証は不要
+export const instant = false;
+
+export function generateStaticParams() {
+  return flattenAll(getTree()).map((n) => ({ slug: n.slug }));
+}
+
+function decodeSlug(slug: string[]) {
+  return slug.map((s) => decodeURIComponent(s));
+}
+
+export async function generateMetadata(props: PageProps<"/[...slug]">) {
+  const { slug } = await props.params;
+  const doc = getDoc(getTree(), decodeSlug(slug));
+  return { title: doc?.node.title ?? "Not Found" };
+}
+
+export default async function Page(props: PageProps<"/[...slug]">) {
+  const { slug: raw } = await props.params;
+  const slug = decodeSlug(raw);
+  const tree = getTree();
+  const doc = getDoc(tree, slug);
+  if (!doc) notFound();
+
+  const { node } = doc;
+  const trail = getTrail(tree, slug).slice(0, -1);
+
+  return (
+    <div className="mx-auto flex max-w-5xl gap-10 px-5 py-8 lg:px-10">
+      <article className="min-w-0 max-w-3xl flex-1">
+        <nav className="mb-4 flex flex-wrap items-center gap-1 text-sm text-muted">
+          <Link href="/" className="hover:text-fg">
+            Home
+          </Link>
+          {trail.map((t) => (
+            <span key={href(t.slug)} className="flex items-center gap-1">
+              <span>/</span>
+              <Link href={href(t.slug)} className="hover:text-fg">
+                {t.title}
+              </Link>
+            </span>
+          ))}
+        </nav>
+
+        <h1 className="text-2xl font-bold lg:text-3xl">{node.title}</h1>
+
+        {node.isDir ? (
+          <div className="mt-6">
+            {doc.body.trim() && (
+              <div className="mb-6">
+                <Markdown>{doc.body}</Markdown>
+              </div>
+            )}
+            <FolderList nodes={node.children} />
+          </div>
+        ) : (
+          <>
+            {node.description && <p className="mt-2 text-fg-2">{node.description}</p>}
+            {doc.updated && <p className="mt-2 text-xs text-muted">更新: {doc.updated}</p>}
+            <div className="mt-6">
+              <Markdown>{doc.body}</Markdown>
+            </div>
+          </>
+        )}
+      </article>
+
+      {!node.isDir && doc.headings.length > 1 && (
+        <aside className="hidden w-48 shrink-0 xl:block">
+          <ul className="sticky top-20 space-y-1.5 border-l border-line text-[13px]">
+            {doc.headings.map((h) => (
+              <li key={h.id} style={{ paddingLeft: h.depth === 3 ? "1.5rem" : "0.75rem" }}>
+                <a href={`#${h.id}`} className="block leading-snug text-muted hover:text-fg">
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+  );
+}
