@@ -1,44 +1,28 @@
 ---
-title: ユニオン型と絞り込み
-description: 「AまたはB」を表す型と、その中身を安全に判別する方法。
-tags: [typescript, 基礎]
+title: ユニオン型
+description: 「AまたはB」を表す型。
+tags: [typescript]
 created: 2026-12-14
 updated: 2026-12-14
 ---
 
-## ユニオン型
+## ポイント
 
-`|` で「どれか1つ」を表します。
+- `|` でつなぐと「どれか1つ」
+- 文字列を並べると、決まった値だけ許可できる
+- `if` で判定すると、中で型が**絞り込まれる**
 
-```ts
-type Status = "idle" | "loading" | "success" | "error";
-let id: number | string;
-```
-
-## 絞り込み（Narrowing）
-
-条件分岐を書くと、TypeScriptが**その中では型を絞り込んで**くれます。
+## コード例
 
 ```ts
-function format(id: number | string) {
-  if (typeof id === "number") {
-    return id.toFixed(0); // ここでは number
-  }
-  return id.toUpperCase(); // ここでは string
+type Status = "idle" | "loading" | "error";
+
+function show(id: number | string) {
+  if (typeof id === "number") return id.toFixed(); // number
+  return id.toUpperCase(); // string
 }
 ```
 
-## 判別可能なユニオン
+## 注意
 
-共通のプロパティ（例: `type`）で区別すると、状態管理がとても安全になります。
-
-```ts
-type Result =
-  | { type: "ok"; data: string }
-  | { type: "error"; message: string };
-
-function show(r: Result) {
-  if (r.type === "ok") console.log(r.data);
-  else console.log(r.message);
-}
-```
+> ⚠️ 絞り込む前は、両方の型に共通の操作しかできない。
