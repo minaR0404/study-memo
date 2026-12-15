@@ -17,7 +17,7 @@ function decode(p: string) {
 export type GoalSummary = { slug: string; title: string; done: number; total: number };
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <p className="mb-1 px-2 text-xs font-medium text-muted">{children}</p>;
+  return <p className="mb-1 px-2 text-xs font-bold text-muted">{children}</p>;
 }
 
 export function Sidebar({
@@ -32,7 +32,7 @@ export function Sidebar({
   const current = decode(pathname);
   const linkClass = (active: boolean) =>
     `flex items-center justify-between gap-2 rounded-md px-2 py-1.5 ${
-      active ? "bg-hover font-medium text-fg" : "text-fg-2 hover:bg-hover hover:text-fg"
+      active ? "bg-accent-soft font-bold text-accent" : "text-fg-2 hover:bg-hover hover:text-fg"
     }`;
 
   return (
@@ -79,7 +79,7 @@ function Item({ node, current, depth }: { node: Node; current: string; depth: nu
   const open = toggled ?? (isActive || current.startsWith(href + "/"));
   const pad = { paddingLeft: `${0.5 + depth * 1}rem` };
   const base = `block truncate rounded-md py-1.5 pr-2 ${
-    isActive ? "bg-hover font-medium text-fg" : "text-fg-2 hover:bg-hover hover:text-fg"
+    isActive ? "bg-accent-soft font-bold text-accent" : "text-fg-2 hover:bg-hover hover:text-fg"
   }`;
 
   if (!node.isDir) {
@@ -94,7 +94,7 @@ function Item({ node, current, depth }: { node: Node; current: string; depth: nu
 
   return (
     <li>
-      <div className={`flex items-center rounded-md ${isActive ? "bg-hover" : "hover:bg-hover"}`} style={pad}>
+      <div className={`flex items-center rounded-md ${isActive ? "bg-accent-soft" : "hover:bg-hover"}`} style={pad}>
         <button
           type="button"
           onClick={() => setOpen(!open)}
@@ -105,7 +105,7 @@ function Item({ node, current, depth }: { node: Node; current: string; depth: nu
             <path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.4" />
           </svg>
         </button>
-        <Link href={href} className={`flex-1 truncate py-1.5 pl-1 pr-2 ${isActive ? "font-medium text-fg" : "text-fg"}`}>
+        <Link href={href} className={`flex-1 truncate py-1.5 pl-1 pr-2 ${isActive ? "font-bold text-accent" : "text-fg"}`}>
           {node.title}
         </Link>
       </div>

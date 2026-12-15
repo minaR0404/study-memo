@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
+/* ───────── dig. テーマ ─────────
+   白地に墨色の文字。差し色は落ち着いた青緑 (accent) と、要所だけの黄色マーカー (mark) */
 :root {
-  --bg: #ffffff;
-  --fg: #171717;
-  --fg-2: #525252;
-  --muted: #8f8f8f;
-  --line: #ebebeb;
-  --hover: #f5f5f5;
-  --code-bg: #f6f6f6;
-  --mark: #fff1a8;
+  --bg: #fbfbfa;
+  --fg: #1f2023;
+  --fg-2: #55565b;
+  --muted: #9a9a96;
+  --line: #ebeae6;
+  --hover: #f2f1ed;
+  --code-bg: #f3f2ee;
+  --accent: #3a6b72;
+  --accent-soft: #e5eeee;
+  --mark: #ffe45c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f0f0f;
-    --fg: #ededed;
-    --fg-2: #a3a3a3;
-    --muted: #6b6b6b;
-    --line: #262626;
-    --hover: #1a1a1a;
-    --code-bg: #171717;
-    --mark: #5c4d00;
+    --bg: #161716;
+    --fg: #e9e8e3;
+    --fg-2: #b3b2ac;
+    --muted: #75756f;
+    --line: #2a2b29;
+    --hover: #202120;
+    --code-bg: #1d1e1d;
+    --accent: #7fb0b5;
+    --accent-soft: #223133;
+    --mark: #6b5a00;
   }
 }
 
@@ -32,6 +38,8 @@
   --color-line: var(--line);
   --color-hover: var(--hover);
   --color-code: var(--code-bg);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-mark: var(--mark);
   --font-sans: var(--nf-body), "Hiragino Sans", "Yu Gothic UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -76,13 +84,15 @@ body {
   margin-top: 0.6em;
 }
 .prose a {
-  color: var(--fg);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* 要所だけ蛍光マーカー */
 .prose strong {
   color: var(--fg);
   font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--mark) 62%);
 }
 .prose ul {
   list-style: disc;
@@ -117,7 +127,7 @@ body {
   overflow-x: auto;
 }
 .prose blockquote {
-  border-left: 3px solid var(--line);
+  border-left: 3px solid var(--accent);
   padding-left: 1em;
   color: var(--fg-2);
 }

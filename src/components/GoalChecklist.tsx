@@ -27,8 +27,8 @@ function CheckBox({ done, onClick }: { done: boolean; onClick: () => void }) {
       type="button"
       onClick={onClick}
       aria-label={done ? "未完了に戻す" : "完了にする"}
-      className={`grid size-5 shrink-0 place-items-center rounded border transition-colors ${
-        done ? "border-fg bg-fg text-bg" : "border-muted hover:border-fg-2"
+      className={`grid size-5 shrink-0 place-items-center rounded-full border-[1.5px] transition-colors ${
+        done ? "border-accent bg-accent text-bg" : "border-line hover:border-accent"
       }`}
     >
       {done && (
@@ -43,26 +43,35 @@ function CheckBox({ done, onClick }: { done: boolean; onClick: () => void }) {
 /** ゴールページの項目一覧 */
 export function GoalChecklist({ goal, items }: { goal: string; items: GoalItem[] }) {
   const [list, toggle] = useDoneToggle(goal, items);
+  // 次に取り組む項目 = 最初の未完了
+  const nextSlug = list.find((i) => !i.done)?.slug;
   return (
     <>
       <ProgressBar done={list.filter((i) => i.done).length} total={list.length} />
       <ol className="mt-6 divide-y divide-line border-y border-line">
-        {list.map((item, i) => (
-          <li key={item.slug} className="flex items-start gap-3 px-2 py-4">
-            <span className="mt-0.5">
-              <CheckBox done={item.done} onClick={() => toggle(item.slug, !item.done)} />
-            </span>
-            <Link href={item.href} className="group min-w-0 flex-1">
-              <span className={`block ${item.done ? "text-muted line-through" : "font-medium group-hover:underline"}`}>
-                {i + 1}. {item.title}
+        {list.map((item) => {
+          const isNext = item.slug === nextSlug;
+          return (
+            <li key={item.slug} className="flex items-start gap-3 px-1 py-4">
+              <span className="mt-0.5">
+                <CheckBox done={item.done} onClick={() => toggle(item.slug, !item.done)} />
               </span>
-              {item.scene && <span className="mt-1 block text-sm text-fg-2">{item.scene}</span>}
-            </Link>
-            <svg width="12" height="12" viewBox="0 0 10 10" className="mt-1.5 shrink-0 text-muted">
-              <path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.3" />
-            </svg>
-          </li>
-        ))}
+              <Link href={item.href} className="group min-w-0 flex-1">
+                <span className={`block ${item.done ? "text-muted" : "font-bold"}`}>
+                  <span
+                    className={
+                      isNext ? "bg-[linear-gradient(transparent_60%,var(--mark)_60%)]" : "group-hover:underline"
+                    }
+                  >
+                    {item.title}
+                  </span>
+                </span>
+                {isNext && item.scene && <span className="mt-1 block text-sm text-fg-2">{item.scene}</span>}
+              </Link>
+              <span className="mt-0.5 shrink-0 text-muted">→</span>
+            </li>
+          );
+        })}
       </ol>
     </>
   );
@@ -83,10 +92,10 @@ export function ProgressBar({ done, total }: { done: number; total: number }) {
   const pct = total === 0 ? 0 : Math.round((done / total) * 100);
   return (
     <div className="flex items-center gap-3">
-      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-hover">
-        <div className="h-full rounded-full bg-fg transition-[width] duration-300" style={{ width: `${pct}%` }} />
+      <div className="h-2 flex-1 overflow-hidden rounded-full bg-hover">
+        <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${pct}%` }} />
       </div>
-      <span className="shrink-0 font-mono text-xs text-muted">
+      <span className="shrink-0 text-sm font-bold">
         {done} / {total}
       </span>
     </div>

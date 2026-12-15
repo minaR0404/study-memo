@@ -45,7 +45,7 @@ export default async function GoalItemPage(props: PageProps<"/goals/[slug]/[item
       <p className="font-mono text-xs text-muted">
         {index + 1} / {goal.items.length}
       </p>
-      <h1 className="mt-1 text-2xl font-bold lg:text-3xl">{item.title}</h1>
+      <h1 className="mt-1 text-2xl font-black tracking-tight lg:text-[2rem]">{item.title}</h1>
       {item.scene && <p className="mt-2 text-fg-2">{item.scene}</p>}
       <div className="mt-4">
         <ItemDoneToggle goal={goal.slug} item={{ slug: item.slug, done: item.done }} />

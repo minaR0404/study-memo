@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Noto_Sans_JP } from "next/font/google";
+import { Zen_Kaku_Gothic_New } from "next/font/google";
 import { getTree } from "@/lib/content";
 import { getGoals, progress } from "@/lib/goals";
 import { Shell } from "@/components/Shell";
 import "./globals.css";
 
-const body = Noto_Sans_JP({
+const body = Zen_Kaku_Gothic_New({
   variable: "--nf-body",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "700", "900"],
   preload: false,
 });
 
 export const metadata: Metadata = {
-  title: { default: "Study Map", template: "%s | Study Map" },
+  title: { default: "dig.", template: "%s | dig." },
   description: "自分だけの技術学習マップ",
 };
 
