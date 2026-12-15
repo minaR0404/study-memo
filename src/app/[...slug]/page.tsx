@@ -82,7 +82,7 @@ export default async function Page(props: PageProps<"/[...slug]">) {
 
       {!node.isDir && doc.headings.length > 1 && (
         <aside className="hidden w-48 shrink-0 xl:block">
-          <ul className="sticky top-20 space-y-1.5 border-l border-line text-[13px]">
+          <ul className="sticky top-10 space-y-1.5 border-l border-line text-[13px]">
             {doc.headings.map((h) => (
               <li key={h.id} style={{ paddingLeft: h.depth === 3 ? "1.5rem" : "0.75rem" }}>
                 <a href={`#${h.id}`} className="block leading-snug text-muted hover:text-fg">

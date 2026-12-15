@@ -127,7 +127,7 @@ export function Search() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-9 w-full max-w-72 items-center gap-2 rounded-md border border-line px-3 text-sm text-muted transition-colors hover:bg-hover"
+        className="flex h-9 w-full max-w-72 items-center gap-2 rounded-md border border-line bg-bg px-3 text-sm text-muted transition-colors hover:border-muted"
       >
         <SearchIcon />
         <span className="flex-1 text-left">検索</span>

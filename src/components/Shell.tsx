@@ -7,6 +7,14 @@ import type { Node } from "@/lib/content";
 import { Sidebar, type GoalSummary } from "./Sidebar";
 import { Search } from "./Search";
 
+function Logo() {
+  return (
+    <Link href="/" className="shrink-0 text-xl font-bold tracking-tight">
+      <span className="bg-[linear-gradient(transparent_55%,var(--mark)_55%)] px-0.5">dig.</span>
+    </Link>
+  );
+}
+
 export function Shell({
   tree,
   goals,
@@ -23,44 +31,47 @@ export function Shell({
   const setOpen = (v: boolean) => setOpenAt(v ? pathname : null);
 
   return (
-    <>
-      <header className="sticky top-0 z-30 border-b border-line bg-bg">
-        <div className="flex h-14 items-center gap-4 px-4 lg:px-6">
-          <button
-            type="button"
-            onClick={() => setOpen(!open)}
-            className="-ml-1 grid size-9 shrink-0 place-items-center rounded-md text-fg-2 hover:bg-hover lg:hidden"
-            aria-label="メニュー"
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5">
-              {open ? <path d="M4 4l10 10M14 4L4 14" /> : <path d="M2 5h14M2 9h14M2 13h14" />}
-            </svg>
-          </button>
-          <Link href="/" className="shrink-0 text-xl font-bold tracking-tight lg:w-60">
-            <span className="bg-[linear-gradient(transparent_55%,var(--mark)_55%)] px-0.5">dig.</span>
-          </Link>
-          <div className="flex flex-1 justify-end lg:justify-start">
-            <Search />
+    <div className="lg:flex">
+      {/* PC: ロゴ・検索・メニューをまとめたサイドバー */}
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-side lg:flex">
+        <div className="space-y-3 px-3 pt-4 pb-3">
+          <div className="px-2">
+            <Logo />
           </div>
+          <Search />
+        </div>
+        <div className="flex-1 overflow-y-auto px-3 pb-6">
+          <Sidebar tree={tree} goals={goals} pathname={pathname} />
+        </div>
+      </aside>
+
+      {/* スマホ: 上部バー + ドロワー */}
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-bg px-4 lg:hidden">
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          className="-ml-1 grid size-9 shrink-0 place-items-center rounded-md text-fg-2 hover:bg-hover"
+          aria-label="メニュー"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5">
+            {open ? <path d="M4 4l10 10M14 4L4 14" /> : <path d="M2 5h14M2 9h14M2 13h14" />}
+          </svg>
+        </button>
+        <Logo />
+        <div className="flex flex-1 justify-end">
+          <Search />
         </div>
       </header>
+      {open && (
+        <div className="fixed inset-0 top-14 z-20 lg:hidden">
+          <div className="absolute inset-0 bg-black/20" onClick={() => setOpen(false)} />
+          <aside className="absolute inset-y-0 left-0 w-[80%] max-w-80 overflow-y-auto bg-side p-3">
+            <Sidebar tree={tree} goals={goals} pathname={pathname} />
+          </aside>
+        </div>
+      )}
 
-      <div className="flex">
-        <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-72 shrink-0 overflow-y-auto border-r border-line p-4 lg:block">
-          <Sidebar tree={tree} goals={goals} pathname={pathname} />
-        </aside>
-
-        {open && (
-          <div className="fixed inset-0 top-14 z-20 lg:hidden">
-            <div className="absolute inset-0 bg-black/20" onClick={() => setOpen(false)} />
-            <aside className="absolute inset-y-0 left-0 w-[80%] max-w-80 overflow-y-auto border-r border-line bg-bg p-4">
-              <Sidebar tree={tree} goals={goals} pathname={pathname} />
-            </aside>
-          </div>
-        )}
-
-        <main className="min-w-0 flex-1">{children}</main>
-      </div>
-    </>
+      <main className="min-w-0 flex-1">{children}</main>
+    </div>
   );
 }

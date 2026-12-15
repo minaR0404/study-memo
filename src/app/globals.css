@@ -12,6 +12,8 @@
   --code-bg: #f3f2ee;
   --accent: #3a6b72;
   --accent-soft: #e5eeee;
+  --side: #f2f1ed;
+  --side-hover: #e8e7e2;
   --mark: #ffe45c;
 }
 
@@ -26,6 +28,8 @@
     --code-bg: #1d1e1d;
     --accent: #7fb0b5;
     --accent-soft: #223133;
+    --side: #1c1d1c;
+    --side-hover: #262726;
     --mark: #6b5a00;
   }
 }
@@ -40,13 +44,15 @@
   --color-code: var(--code-bg);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-side: var(--side);
+  --color-side-hover: var(--side-hover);
   --color-mark: var(--mark);
   --font-sans: var(--nf-body), "Hiragino Sans", "Yu Gothic UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
 html {
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 1.5rem;
 }
 
 body {
