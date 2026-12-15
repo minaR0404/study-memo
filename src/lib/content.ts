@@ -173,12 +173,15 @@ export type SearchEntry = {
   title: string;
   /** 親階層のタイトル (例: ["React", "フック"]) */
   trail: string[];
-  isDir: boolean;
+  /** 種類: ノートのページ / フォルダ / ゴール / ゴールの項目 */
+  kind: "page" | "folder" | "goal" | "goal-item";
+  /** 追加日 (検索前に「最近追加」として出す) */
+  created?: string;
   text: string;
 };
 
 /** Markdown記法を落として検索用のプレーンテキストにする */
-function toPlain(md: string): string {
+export function toPlain(md: string): string {
   return md
     .replace(/^```.*$/gm, "")
     .replace(/[#>*_`|]/g, " ")
@@ -197,7 +200,8 @@ export function getSearchIndex(): SearchEntry[] {
       href: href(node.slug),
       title: node.title,
       trail,
-      isDir: node.isDir,
+      kind: node.isDir ? "folder" : "page",
+      created: node.created,
       text: [node.description ?? "", ...(doc?.tags ?? []), toPlain(doc?.body ?? "")].join(" "),
     };
   });

@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { Node } from "@/lib/content";
 import { Sidebar, type GoalSummary } from "./Sidebar";
-import { Search } from "./Search";
+import { SearchDialog, SearchTrigger } from "./Search";
 
 function Logo() {
   return (
@@ -29,6 +29,8 @@ export function Shell({
   const pathname = usePathname();
   const open = openAt === pathname;
   const setOpen = (v: boolean) => setOpenAt(v ? pathname : null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const openSearch = useCallback(() => setSearchOpen(true), []);
 
   return (
     <div className="lg:flex">
@@ -38,7 +40,7 @@ export function Shell({
           <div className="px-2">
             <Logo />
           </div>
-          <Search />
+          <SearchTrigger variant="sidebar" onOpen={openSearch} />
         </div>
         <div className="flex-1 overflow-y-auto px-3 pb-6">
           <Sidebar tree={tree} goals={goals} pathname={pathname} />
@@ -59,7 +61,7 @@ export function Shell({
         </button>
         <Logo />
         <div className="flex flex-1 justify-end">
-          <Search />
+          <SearchTrigger variant="icon" onOpen={openSearch} />
         </div>
       </header>
       {open && (
@@ -72,6 +74,7 @@ export function Shell({
       )}
 
       <main className="min-w-0 flex-1">{children}</main>
+      <SearchDialog open={searchOpen} onOpen={openSearch} onClose={() => setSearchOpen(false)} />
     </div>
   );
 }
