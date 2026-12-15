@@ -30,7 +30,7 @@ export default async function GoalPage(props: PageProps<"/goals/[slug]">) {
       <h1 className="text-2xl font-bold lg:text-3xl">{goal.title}</h1>
       {goal.description && <p className="mt-2 text-fg-2">{goal.description}</p>}
       {goal.body.trim() && (
-        <div className="mt-6 rounded-lg border border-line p-5 [&_.prose>h2:first-child]:mt-0">
+        <div className="mt-6 rounded-lg border border-line p-5">
           <Markdown>{goal.body}</Markdown>
         </div>
       )}
