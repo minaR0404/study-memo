@@ -3,14 +3,29 @@ import path from "node:path";
 import matter from "gray-matter";
 import { findNode, getTree, href } from "./content";
 
+/**
+ * goals/
+ *   01-react-practical/        ← ゴール
+ *     index.md                 ← タイトル・クリアのイメージ
+ *     01-component-state.md    ← 項目 (チェック状態・使う場面・確認問題・解説)
+ */
 export const GOALS_DIR = path.join(process.cwd(), "goals");
+const INDEX = "index.md";
 
 export type GoalNoteLink = { href: string; title: string; exists: boolean };
+export type CheckQuestion = { q: string; a?: string };
 
 export type GoalItem = {
+  slug: string;
+  href: string;
   title: string;
   done: boolean;
+  /** 案件でどんな場面で使うか */
+  scene?: string;
+  /** 説明できるか確認する問い */
+  check: CheckQuestion[];
   notes: GoalNoteLink[];
+  body: string;
 };
 
 export type Goal = {
@@ -22,45 +37,72 @@ export type Goal = {
   items: GoalItem[];
 };
 
-type RawItem = { title?: string; done?: boolean; notes?: string[] };
+const SLUG_RE = /^[a-z0-9-]+$/;
 
-export function goalFile(slug: string) {
-  return path.join(GOALS_DIR, `${slug}.md`);
+function toDate(v: unknown): string | undefined {
+  if (!v) return undefined;
+  return v instanceof Date ? v.toISOString().slice(0, 10) : String(v);
 }
 
-/** ファイルを読む (gray-matter のキャッシュを避けるため options を渡す) */
-export function readGoalFile(slug: string) {
-  return matter(fs.readFileSync(goalFile(slug), "utf8"), {});
+/** gray-matter のキャッシュを避けるため options を渡して読む */
+export function readMd(file: string) {
+  return matter(fs.readFileSync(file, "utf8"), {});
+}
+
+export function goalDir(slug: string) {
+  return path.join(GOALS_DIR, slug);
+}
+
+export function itemFile(goal: string, item: string) {
+  return path.join(GOALS_DIR, goal, `${item}.md`);
 }
 
 export function listGoalSlugs(): string[] {
   if (!fs.existsSync(GOALS_DIR)) return [];
   return fs
     .readdirSync(GOALS_DIR)
-    .filter((f) => f.endsWith(".md"))
-    .map((f) => f.replace(/\.md$/, ""))
+    .filter((d) => SLUG_RE.test(d) && fs.existsSync(path.join(GOALS_DIR, d, INDEX)))
     .sort();
+}
+
+export function listItemSlugs(goal: string): string[] {
+  return fs
+    .readdirSync(goalDir(goal))
+    .filter((f) => f.endsWith(".md") && f !== INDEX)
+    .map((f) => f.replace(/\.md$/, ""))
+    .filter((s) => SLUG_RE.test(s))
+    .sort();
+}
+
+function readItem(goal: string, item: string, tree = getTree()): GoalItem {
+  const { data, content } = readMd(itemFile(goal, item));
+  const check = (data.check ?? []) as (CheckQuestion | string)[];
+  return {
+    slug: item,
+    href: `/goals/${goal}/${item}`,
+    title: data.title ?? item,
+    done: Boolean(data.done),
+    scene: data.scene,
+    check: check.map((c) => (typeof c === "string" ? { q: c } : c)),
+    notes: ((data.notes ?? []) as string[]).map((p) => {
+      const node = findNode(tree, p.split("/"));
+      return { href: href(p.split("/")), title: node?.title ?? p, exists: Boolean(node) };
+    }),
+    body: content,
+  };
 }
 
 export function getGoal(slug: string): Goal | null {
   if (!listGoalSlugs().includes(slug)) return null;
-  const { data, content } = readGoalFile(slug);
+  const { data, content } = readMd(path.join(goalDir(slug), INDEX));
   const tree = getTree();
-  const items = ((data.items ?? []) as RawItem[]).map((it) => ({
-    title: it.title ?? "",
-    done: Boolean(it.done),
-    notes: (it.notes ?? []).map((p) => {
-      const node = findNode(tree, p.split("/"));
-      return { href: href(p.split("/")), title: node?.title ?? p, exists: Boolean(node) };
-    }),
-  }));
   return {
     slug,
     title: data.title ?? slug,
     description: data.description,
-    created: data.created instanceof Date ? data.created.toISOString().slice(0, 10) : data.created,
+    created: toDate(data.created),
     body: content,
-    items,
+    items: listItemSlugs(slug).map((i) => readItem(slug, i, tree)),
   };
 }
 

@@ -52,6 +52,9 @@ body {
   line-height: 1.9;
   color: var(--fg-2);
 }
+.prose > :first-child {
+  margin-top: 0 !important;
+}
 .prose > * + * {
   margin-top: 1em;
 }
