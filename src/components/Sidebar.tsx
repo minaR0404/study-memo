@@ -147,7 +147,6 @@ export function Sidebar({
   return (
     <nav className="text-sm">
       <ul className="space-y-0.5">
-        <TopLink href="/search" icon={icons.search} label="検索" active={current === "/search"} />
         <Section icon={icons.goal} label="ゴール" defaultOpen={inGoals}>
           {goals.map((g) => {
             const href = `/goals/${g.slug}`;
@@ -168,6 +167,7 @@ export function Sidebar({
           ))}
         </Section>
 
+        <TopLink href="/search" icon={icons.search} label="検索" active={current === "/search"} />
         <TopLink href="/history" icon={icons.history} label="履歴" active={onHistory} />
       </ul>
     </nav>
