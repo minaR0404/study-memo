@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { Node } from "@/lib/content";
 import { Sidebar, type GoalSummary } from "./Sidebar";
-import { SearchPanel } from "./Search";
+import { useSearchHotkey } from "./Search";
 
 function Logo() {
   return (
@@ -29,8 +29,7 @@ export function Shell({
   const pathname = usePathname();
   const open = openAt === pathname;
   const setOpen = (v: boolean) => setOpenAt(v ? pathname : null);
-  // スマホで検索アイコンから開いたときは、入力欄にすぐフォーカスする
-  const [focusSearch, setFocusSearch] = useState(false);
+  useSearchHotkey();
 
   return (
     <div className="lg:flex">
@@ -39,19 +38,16 @@ export function Shell({
         <div className="px-5 pt-4 pb-3">
           <Logo />
         </div>
-        <SearchPanel hotkey>
+        <div className="flex-1 overflow-y-auto px-3 pb-6">
           <Sidebar tree={tree} goals={goals} pathname={pathname} />
-        </SearchPanel>
+        </div>
       </aside>
 
       {/* スマホ: 上部バー + ドロワー */}
       <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-bg px-4 lg:hidden">
         <button
           type="button"
-          onClick={() => {
-            setFocusSearch(false);
-            setOpen(!open);
-          }}
+          onClick={() => setOpen(!open)}
           className="-ml-1 grid size-9 shrink-0 place-items-center rounded-md text-fg-2 hover:bg-hover"
           aria-label="メニュー"
         >
@@ -61,12 +57,8 @@ export function Shell({
         </button>
         <Logo />
         <div className="flex flex-1 justify-end">
-          <button
-            type="button"
-            onClick={() => {
-              setFocusSearch(true);
-              setOpen(true);
-            }}
+          <Link
+            href="/search"
             aria-label="検索"
             className="grid size-9 place-items-center rounded-md text-fg-2 hover:bg-hover"
           >
@@ -74,16 +66,14 @@ export function Shell({
               <circle cx="7" cy="7" r="4.5" />
               <path d="M10.5 10.5L14 14" />
             </svg>
-          </button>
+          </Link>
         </div>
       </header>
       {open && (
         <div className="fixed inset-0 top-14 z-20 lg:hidden">
           <div className="absolute inset-0 bg-black/20" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-[80%] max-w-80 flex-col bg-side pt-3">
-            <SearchPanel autoFocus={focusSearch}>
-              <Sidebar tree={tree} goals={goals} pathname={pathname} />
-            </SearchPanel>
+          <aside className="absolute inset-y-0 left-0 w-[80%] max-w-80 overflow-y-auto bg-side p-3">
+            <Sidebar tree={tree} goals={goals} pathname={pathname} />
           </aside>
         </div>
       )}

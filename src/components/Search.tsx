@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { SearchEntry } from "@/lib/content";
 
@@ -10,7 +10,9 @@ function escapeRe(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function search(index: SearchEntry[], query: string): SearchEntry[] {
+type Hit = SearchEntry & { snippet: string };
+
+function search(index: SearchEntry[], query: string): Hit[] {
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (terms.length === 0) return [];
 
@@ -27,12 +29,28 @@ function search(index: SearchEntry[], query: string): SearchEntry[] {
         else if (title.includes(t)) score += 30;
       }
       if (e.kind === "page") score += 2;
-      return { e, score };
+
+      // 本文中の最初のヒット周辺を抜き出す
+      const lower = e.text.toLowerCase();
+      const pos = Math.min(...terms.map((t) => lower.indexOf(t)).filter((i) => i >= 0), Infinity);
+      const snippet =
+        pos === Infinity ? e.text.slice(0, 100) : (pos > 30 ? "…" : "") + e.text.slice(Math.max(0, pos - 30), pos + 90);
+
+      return { hit: { ...e, snippet }, score };
     })
-    .filter((x): x is { e: SearchEntry; score: number } => x !== null)
+    .filter((x): x is { hit: Hit; score: number } => x !== null)
     .sort((a, b) => b.score - a.score)
     .slice(0, 50)
-    .map((x) => x.e);
+    .map((x) => x.hit);
+}
+
+/** 入力前に出す「最近追加したノート」 */
+function recent(index: SearchEntry[]): Hit[] {
+  return index
+    .filter((e) => e.kind === "page" && e.created)
+    .sort((a, b) => (b.created ?? "").localeCompare(a.created ?? ""))
+    .slice(0, 8)
+    .map((e) => ({ ...e, snippet: "" }));
 }
 
 function Highlight({ text, terms }: { text: string; terms: string[] }) {
@@ -102,64 +120,57 @@ function Kbd({ children }: { children: React.ReactNode }) {
   );
 }
 
-/**
- * サイドバーの検索。入力するとメニュー（children）が検索結果に置き換わる。
- * hotkey: Ctrl+K / ⌘K / "/" で入力欄にフォーカス（PC用の1か所だけで有効にする）
- */
-export function SearchPanel({
-  hotkey = false,
-  autoFocus = false,
-  children,
-}: {
-  hotkey?: boolean;
-  autoFocus?: boolean;
-  children: React.ReactNode;
-}) {
+/** Ctrl+K / ⌘K / "/" で検索ページへ */
+export function useSearchHotkey() {
   const router = useRouter();
-  const pathname = usePathname();
-  const [query, setQuery] = useState("");
-  const [index, setIndex] = useState<SearchEntry[] | null>(null);
-  const [active, setActive] = useState(0);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
-
   useEffect(() => {
-    if (!hotkey) return;
     const onKey = (e: KeyboardEvent) => {
       const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea");
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
-        inputRef.current?.focus();
-        inputRef.current?.select();
+        const input = document.getElementById("search-input") as HTMLInputElement | null;
+        if (input) input.select();
+        else router.push("/search");
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [hotkey]);
+  }, [router]);
+}
 
-  // 初めてフォーカスしたときに検索インデックスを取得
-  const load = () => {
-    if (index) return;
+/** 検索ページ本体。入力内容は ?q= に保存（戻るボタンで結果に戻れる） */
+export function SearchView() {
+  const router = useRouter();
+  const params = useSearchParams();
+  const [query, setQuery] = useState(params.get("q") ?? "");
+  const [index, setIndex] = useState<SearchEntry[] | null>(null);
+  const [active, setActive] = useState(0);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
     fetch("/api/search")
       .then((r) => r.json())
       .then(setIndex)
       .catch(() => setIndex([]));
+  }, []);
+
+  const onChange = (v: string) => {
+    setQuery(v);
+    setActive(0);
+    const url = v.trim() ? `/search?q=${encodeURIComponent(v)}` : "/search";
+    window.history.replaceState(null, "", url);
   };
 
   const terms = query.split(/\s+/).filter(Boolean);
-  const results = useMemo(() => (index && query.trim() ? search(index, query) : []), [index, query]);
   const searching = query.trim() !== "";
-
-  const clear = () => {
-    setQuery("");
-    setActive(0);
-  };
+  const results = useMemo(
+    () => (index ? (searching ? search(index, query) : recent(index)) : []),
+    [index, query, searching],
+  );
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") {
-      clear();
-      inputRef.current?.blur();
-    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (e.key === "Escape") onChange("");
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       const next = e.key === "ArrowDown" ? Math.min(active + 1, results.length - 1) : Math.max(active - 1, 0);
       setActive(next);
@@ -170,78 +181,84 @@ export function SearchPanel({
   };
 
   return (
-    <>
-      <div className="px-3 pb-3">
-        <div className="flex h-9 items-center gap-2 rounded-lg border border-line bg-bg px-2.5 text-sm shadow-[0_1px_2px_rgba(0,0,0,0.04)] focus-within:border-accent/50">
-          <SearchIcon className="text-muted" />
-          <input
-            ref={inputRef}
-            value={query}
-            autoFocus={autoFocus}
-            onFocus={load}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setActive(0);
-            }}
-            onKeyDown={onKeyDown}
-            placeholder="検索"
-            className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted"
-          />
-          {searching ? (
-            <button type="button" onClick={clear} aria-label="クリア" className="text-muted hover:text-fg">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" />
-              </svg>
-            </button>
-          ) : (
-            hotkey && <Kbd>Ctrl K</Kbd>
-          )}
-        </div>
-      </div>
+    <div className="mx-auto max-w-2xl px-5 pt-10 pb-24 lg:pt-16">
+      <h1 className="mb-6 text-2xl font-bold tracking-tight lg:text-[2rem]">検索</h1>
 
-      <div className="flex-1 overflow-y-auto px-3 pb-6">
-        {!searching ? (
-          children
-        ) : (
-          <div className="text-sm">
-            <p className="px-2 pb-1.5 text-xs text-muted">
-              {!index ? "読み込み中…" : results.length ? `${results.length} 件` : "見つかりませんでした"}
-            </p>
-            <ul ref={listRef} className="space-y-px">
-              {results.map((r, i) => {
-                const current = decodeURIComponent(pathname) === r.href;
-                return (
-                  <li key={r.href}>
-                    <Link
-                      href={r.href}
-                      onMouseMove={() => setActive(i)}
-                      className={`flex items-start gap-2 rounded-md px-2 py-1.5 ${
-                        current
-                          ? "bg-bg text-accent shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
-                          : i === active
-                            ? "bg-side-hover text-fg"
-                            : "text-fg-2"
-                      }`}
-                    >
-                      <span className={`mt-0.5 ${current ? "" : "text-muted"}`}>
-                        <KindIcon kind={r.kind} />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate font-medium">
-                          <Highlight text={r.title} terms={terms} />
-                        </span>
-                        {r.trail.length > 0 && (
-                          <span className="block truncate text-xs text-muted">{r.trail.join(" / ")}</span>
-                        )}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+      <div className="flex h-12 items-center gap-3 rounded-xl border border-line bg-bg px-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] focus-within:border-accent/60">
+        <SearchIcon className="text-muted" />
+        <input
+          id="search-input"
+          value={query}
+          autoFocus
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={onKeyDown}
+          placeholder="ノート・ゴールを検索"
+          className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
+        />
+        {searching && (
+          <button type="button" onClick={() => onChange("")} aria-label="クリア" className="text-muted hover:text-fg">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" />
+            </svg>
+          </button>
         )}
       </div>
-    </>
+      <p className="mt-2 hidden gap-3 px-1 text-[11px] text-muted lg:flex">
+        <span>
+          <Kbd>↑</Kbd> <Kbd>↓</Kbd> 選択
+        </span>
+        <span>
+          <Kbd>Enter</Kbd> 開く
+        </span>
+        <span>
+          <Kbd>Esc</Kbd> クリア
+        </span>
+      </p>
+
+      <div className="mt-8">
+        <p className="mb-2 px-3 text-xs font-medium text-muted">
+          {!index
+            ? "読み込み中…"
+            : searching
+              ? results.length
+                ? `${results.length} 件`
+                : `「${query}」は見つかりませんでした`
+              : "最近追加したノート"}
+        </p>
+        <ul ref={listRef} className="space-y-0.5">
+          {results.map((r, i) => {
+            const on = i === active;
+            return (
+              <li key={r.href}>
+                <Link
+                  href={r.href}
+                  onMouseMove={() => setActive(i)}
+                  className={`flex items-start gap-3 rounded-lg px-3 py-3 ${on ? "bg-accent-soft" : ""}`}
+                >
+                  <span className={`mt-0.5 ${on ? "text-accent" : "text-muted"}`}>
+                    <KindIcon kind={r.kind} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-baseline gap-2">
+                      <span className={`truncate font-medium ${on ? "text-accent" : ""}`}>
+                        <Highlight text={r.title} terms={terms} />
+                      </span>
+                      {r.trail.length > 0 && (
+                        <span className="shrink-0 truncate text-xs text-muted">{r.trail.join(" / ")}</span>
+                      )}
+                    </span>
+                    {r.snippet && (
+                      <span className="mt-1 line-clamp-2 block text-[13px] leading-relaxed text-fg-2">
+                        <Highlight text={r.snippet} terms={terms} />
+                      </span>
+                    )}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
   );
 }
