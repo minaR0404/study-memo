@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { Node } from "@/lib/content";
 import { Sidebar, type GoalSummary } from "./Sidebar";
-import { Search } from "./Search";
+import { useSearchHotkey } from "./Search";
 
 function Logo() {
   return (
@@ -29,16 +29,14 @@ export function Shell({
   const pathname = usePathname();
   const open = openAt === pathname;
   const setOpen = (v: boolean) => setOpenAt(v ? pathname : null);
+  useSearchHotkey();
 
   return (
     <div className="lg:flex">
       {/* PC: ロゴ・検索・メニューをまとめたサイドバー */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-side lg:flex">
-        <div className="space-y-3 px-3 pt-4 pb-3">
-          <div className="px-2">
-            <Logo />
-          </div>
-          <Search />
+        <div className="px-5 pt-4 pb-3">
+          <Logo />
         </div>
         <div className="flex-1 overflow-y-auto px-3 pb-6">
           <Sidebar tree={tree} goals={goals} pathname={pathname} />
@@ -59,7 +57,16 @@ export function Shell({
         </button>
         <Logo />
         <div className="flex flex-1 justify-end">
-          <Search />
+          <Link
+            href="/search"
+            aria-label="検索"
+            className="grid size-9 place-items-center rounded-md text-fg-2 hover:bg-hover"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="M10.5 10.5L14 14" />
+            </svg>
+          </Link>
         </div>
       </header>
       {open && (

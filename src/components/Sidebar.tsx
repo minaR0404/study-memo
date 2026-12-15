@@ -17,6 +17,12 @@ function decode(p: string) {
 export type GoalSummary = { slug: string; title: string };
 
 const icons = {
+  search: (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <circle cx="7" cy="7" r="4.5" />
+      <path d="M10.5 10.5L14 14" />
+    </svg>
+  ),
   goal: (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
       <circle cx="8" cy="8" r="6" />
@@ -62,6 +68,31 @@ const row = (active: boolean) => `${rowBase(active)} gap-2 px-2 py-1.5`;
 /** 子要素のリスト。左に細いガイド線を引く */
 function Branch({ children }: { children: React.ReactNode }) {
   return <ul className="ml-[15px] space-y-px border-l border-line pl-2">{children}</ul>;
+}
+
+/** アイコン付きのリンク（検索・履歴） */
+function TopLink({
+  href,
+  icon,
+  label,
+  active,
+}: {
+  href: string;
+  icon: React.ReactNode;
+  label: string;
+  active: boolean;
+}) {
+  return (
+    <li>
+      <Link
+        href={href}
+        className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 ${active ? ACTIVE : "text-fg hover:bg-side-hover"}`}
+      >
+        <span className={active ? "" : "text-fg-2"}>{icon}</span>
+        <span className="font-medium">{label}</span>
+      </Link>
+    </li>
+  );
 }
 
 /** アイコン付きの見出し。クリックで開閉、矢印はホバー時だけ出す */
@@ -110,7 +141,7 @@ export function Sidebar({
 }) {
   const current = decode(pathname);
   const inGoals = current.startsWith("/goals");
-  const inNotes = current !== "/" && !inGoals && current !== "/history";
+  const inNotes = current !== "/" && !inGoals && current !== "/history" && current !== "/search";
   const onHistory = current === "/history";
 
   return (
@@ -136,17 +167,8 @@ export function Sidebar({
           ))}
         </Section>
 
-        <li>
-          <Link
-            href="/history"
-            className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 ${
-              onHistory ? ACTIVE : "text-fg hover:bg-side-hover"
-            }`}
-          >
-            <span className={onHistory ? "" : "text-fg-2"}>{icons.history}</span>
-            <span className="font-medium">履歴</span>
-          </Link>
-        </li>
+        <TopLink href="/search" icon={icons.search} label="検索" active={current === "/search"} />
+        <TopLink href="/history" icon={icons.history} label="履歴" active={onHistory} />
       </ul>
     </nav>
   );
