@@ -104,7 +104,7 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
         i % 2 === 1 ? (
           <mark
             key={i}
-            className="bg-[linear-gradient(transparent_55%,var(--mark)_55%)] text-inherit"
+            className="marker text-inherit"
           >
             {part}
           </mark>
