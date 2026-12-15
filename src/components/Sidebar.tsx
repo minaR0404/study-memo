@@ -16,8 +16,60 @@ function decode(p: string) {
 
 export type GoalSummary = { slug: string; title: string };
 
-function Label({ children }: { children: React.ReactNode }) {
-  return <p className="mb-1 px-2 text-xs font-bold text-muted">{children}</p>;
+const icons = {
+  goal: (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
+      <circle cx="8" cy="8" r="6" />
+      <circle cx="8" cy="8" r="3" />
+      <circle cx="8" cy="8" r="0.6" fill="currentColor" />
+    </svg>
+  ),
+  note: (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
+      <path d="M8 4c-1.5-1.2-3.5-1.5-5.5-1.2v9.6c2-.3 4 0 5.5 1.2 1.5-1.2 3.5-1.5 5.5-1.2V2.8C11.5 2.5 9.5 2.8 8 4z" />
+      <path d="M8 4v9.6" />
+    </svg>
+  ),
+  history: (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
+      <circle cx="8" cy="8" r="6" />
+      <path d="M8 4.8V8l2.2 1.4" />
+    </svg>
+  ),
+};
+
+const rowClass = (active: boolean) =>
+  `flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left ${
+    active ? "bg-accent-soft font-bold text-accent" : "text-fg hover:bg-hover"
+  }`;
+
+/** アイコン付きの見出し。クリックで中身を開閉する */
+function Section({
+  icon,
+  label,
+  defaultOpen,
+  children,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  defaultOpen: boolean;
+  children: React.ReactNode;
+}) {
+  // 手動で開閉していなければ、現在地を含むセクションだけ開く
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const open = toggled ?? defaultOpen;
+  return (
+    <li>
+      <button type="button" onClick={() => setToggled(!open)} className={rowClass(false)}>
+        <span className="text-fg-2">{icon}</span>
+        <span className="flex-1 font-medium">{label}</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" className={`text-muted transition-transform ${open ? "rotate-90" : ""}`}>
+          <path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+      </button>
+      {open && <ul className="mt-0.5 mb-2 space-y-px pl-5">{children}</ul>}
+    </li>
+  );
 }
 
 export function Sidebar({
@@ -30,40 +82,44 @@ export function Sidebar({
   pathname: string;
 }) {
   const current = decode(pathname);
-  const linkClass = (active: boolean) =>
-    `flex items-center justify-between gap-2 rounded-md px-2 py-1.5 ${
-      active ? "bg-accent-soft font-bold text-accent" : "text-fg-2 hover:bg-hover hover:text-fg"
-    }`;
+  const inGoals = current.startsWith("/goals");
+  const inNotes = current !== "/" && !inGoals && current !== "/history";
 
   return (
-    <nav className="space-y-6 text-sm">
-      <section>
-        <Label>ゴール</Label>
-        <ul className="space-y-px">
-          {goals.map((g) => (
-            <li key={g.slug}>
-              <Link href={`/goals/${g.slug}`} className={linkClass(current === `/goals/${g.slug}`)}>
-                <span className="truncate">{g.title}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <nav className="text-sm">
+      <ul className="space-y-1">
+        <Section icon={icons.goal} label="ゴール" defaultOpen={inGoals}>
+          {goals.map((g) => {
+            const href = `/goals/${g.slug}`;
+            const active = current === href || current.startsWith(href + "/");
+            return (
+              <li key={g.slug}>
+                <Link
+                  href={href}
+                  className={`block truncate rounded-md px-2 py-1.5 ${
+                    active ? "bg-accent-soft font-bold text-accent" : "text-fg-2 hover:bg-hover hover:text-fg"
+                  }`}
+                >
+                  {g.title}
+                </Link>
+              </li>
+            );
+          })}
+        </Section>
 
-      <section>
-        <Label>ノート</Label>
-        <ul className="space-y-px">
+        <Section icon={icons.note} label="ノート" defaultOpen={inNotes}>
           {tree.map((n) => (
             <Item key={n.slug.join("/")} node={n} current={current} depth={0} />
           ))}
-        </ul>
-      </section>
+        </Section>
 
-      <section className="border-t border-line pt-4">
-        <Link href="/history" className={linkClass(current === "/history")}>
-          履歴
-        </Link>
-      </section>
+        <li>
+          <Link href="/history" className={rowClass(current === "/history")}>
+            <span className={current === "/history" ? "" : "text-fg-2"}>{icons.history}</span>
+            <span className="font-medium">履歴</span>
+          </Link>
+        </li>
+      </ul>
     </nav>
   );
 }
