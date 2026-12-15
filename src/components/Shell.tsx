@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import type { Node } from "@/lib/content";
 import { Sidebar, type GoalSummary } from "./Sidebar";
-import { SearchDialog, SearchTrigger } from "./Search";
+import { SearchPanel } from "./Search";
 
 function Logo() {
   return (
@@ -29,29 +29,29 @@ export function Shell({
   const pathname = usePathname();
   const open = openAt === pathname;
   const setOpen = (v: boolean) => setOpenAt(v ? pathname : null);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const openSearch = useCallback(() => setSearchOpen(true), []);
+  // スマホで検索アイコンから開いたときは、入力欄にすぐフォーカスする
+  const [focusSearch, setFocusSearch] = useState(false);
 
   return (
     <div className="lg:flex">
       {/* PC: ロゴ・検索・メニューをまとめたサイドバー */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-side lg:flex">
-        <div className="space-y-3 px-3 pt-4 pb-3">
-          <div className="px-2">
-            <Logo />
-          </div>
-          <SearchTrigger variant="sidebar" onOpen={openSearch} />
+        <div className="px-5 pt-4 pb-3">
+          <Logo />
         </div>
-        <div className="flex-1 overflow-y-auto px-3 pb-6">
+        <SearchPanel hotkey>
           <Sidebar tree={tree} goals={goals} pathname={pathname} />
-        </div>
+        </SearchPanel>
       </aside>
 
       {/* スマホ: 上部バー + ドロワー */}
       <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-bg px-4 lg:hidden">
         <button
           type="button"
-          onClick={() => setOpen(!open)}
+          onClick={() => {
+            setFocusSearch(false);
+            setOpen(!open);
+          }}
           className="-ml-1 grid size-9 shrink-0 place-items-center rounded-md text-fg-2 hover:bg-hover"
           aria-label="メニュー"
         >
@@ -61,20 +61,34 @@ export function Shell({
         </button>
         <Logo />
         <div className="flex flex-1 justify-end">
-          <SearchTrigger variant="icon" onOpen={openSearch} />
+          <button
+            type="button"
+            onClick={() => {
+              setFocusSearch(true);
+              setOpen(true);
+            }}
+            aria-label="検索"
+            className="grid size-9 place-items-center rounded-md text-fg-2 hover:bg-hover"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="M10.5 10.5L14 14" />
+            </svg>
+          </button>
         </div>
       </header>
       {open && (
         <div className="fixed inset-0 top-14 z-20 lg:hidden">
           <div className="absolute inset-0 bg-black/20" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-[80%] max-w-80 overflow-y-auto bg-side p-3">
-            <Sidebar tree={tree} goals={goals} pathname={pathname} />
+          <aside className="absolute inset-y-0 left-0 flex w-[80%] max-w-80 flex-col bg-side pt-3">
+            <SearchPanel autoFocus={focusSearch}>
+              <Sidebar tree={tree} goals={goals} pathname={pathname} />
+            </SearchPanel>
           </aside>
         </div>
       )}
 
       <main className="min-w-0 flex-1">{children}</main>
-      <SearchDialog open={searchOpen} onOpen={openSearch} onClose={() => setSearchOpen(false)} />
     </div>
   );
 }
