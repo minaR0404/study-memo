@@ -40,7 +40,7 @@ export function ColumnView({ tree }: { tree: Node[] }) {
   }, [depth]);
 
   return (
-    <div ref={scrollRef} className="flex h-[calc(100dvh-3.5rem)] snap-x overflow-x-auto">
+    <div ref={scrollRef} className="flex h-[calc(100dvh-3.5rem)] snap-x overflow-x-auto lg:h-dvh">
       {columns.map((col, i) => (
         <ul key={i} className="w-60 shrink-0 snap-start overflow-y-auto border-r border-line p-2 text-sm">
           {col.length === 0 && <li className="px-3 py-2 text-muted">まだありません</li>}
