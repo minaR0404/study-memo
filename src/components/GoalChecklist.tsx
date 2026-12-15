@@ -44,7 +44,21 @@ export function GoalChecklist({ slug, items }: { slug: string; items: GoalItem[]
               )}
             </button>
             <div className="min-w-0 flex-1">
-              <p className={item.done ? "text-muted line-through" : ""}>{item.title}</p>
+              <p className={item.done ? "text-muted line-through" : "font-medium"}>{item.title}</p>
+              {item.scene && <p className="mt-1 text-sm text-fg-2">{item.scene}</p>}
+              {item.check.length > 0 && (
+                <details className="group mt-2 text-sm">
+                  <summary className="cursor-pointer list-none text-muted hover:text-fg">
+                    <span className="inline-block transition-transform group-open:rotate-90">▸</span> 説明できる？（
+                    {item.check.length}問）
+                  </summary>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-6 text-fg-2">
+                    {item.check.map((q) => (
+                      <li key={q}>{q}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
               {item.notes.length > 0 && (
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {item.notes.map((n) =>

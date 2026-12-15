@@ -10,6 +10,10 @@ export type GoalNoteLink = { href: string; title: string; exists: boolean };
 export type GoalItem = {
   title: string;
   done: boolean;
+  /** 案件でどんな場面で使うか */
+  scene?: string;
+  /** 説明できるか確認する問い */
+  check: string[];
   notes: GoalNoteLink[];
 };
 
@@ -22,7 +26,7 @@ export type Goal = {
   items: GoalItem[];
 };
 
-type RawItem = { title?: string; done?: boolean; notes?: string[] };
+type RawItem = { title?: string; done?: boolean; scene?: string; check?: string[]; notes?: string[] };
 
 export function goalFile(slug: string) {
   return path.join(GOALS_DIR, `${slug}.md`);
@@ -49,6 +53,8 @@ export function getGoal(slug: string): Goal | null {
   const items = ((data.items ?? []) as RawItem[]).map((it) => ({
     title: it.title ?? "",
     done: Boolean(it.done),
+    scene: it.scene,
+    check: it.check ?? [],
     notes: (it.notes ?? []).map((p) => {
       const node = findNode(tree, p.split("/"));
       return { href: href(p.split("/")), title: node?.title ?? p, exists: Boolean(node) };

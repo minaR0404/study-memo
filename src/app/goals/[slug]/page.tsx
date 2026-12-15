@@ -29,14 +29,14 @@ export default async function GoalPage(props: PageProps<"/goals/[slug]">) {
       </nav>
       <h1 className="text-2xl font-bold lg:text-3xl">{goal.title}</h1>
       {goal.description && <p className="mt-2 text-fg-2">{goal.description}</p>}
-      <div className="mt-6">
-        <GoalChecklist slug={goal.slug} items={goal.items} />
-      </div>
       {goal.body.trim() && (
-        <div className="mt-8">
+        <div className="mt-6 rounded-lg border border-line p-5 [&_.prose>h2:first-child]:mt-0">
           <Markdown>{goal.body}</Markdown>
         </div>
       )}
+      <div className="mt-8">
+        <GoalChecklist slug={goal.slug} items={goal.items} />
+      </div>
     </div>
   );
 }
