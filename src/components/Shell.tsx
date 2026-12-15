@@ -36,7 +36,7 @@ export function Shell({
               {open ? <path d="M4 4l10 10M14 4L4 14" /> : <path d="M2 5h14M2 9h14M2 13h14" />}
             </svg>
           </button>
-          <Link href="/" className="shrink-0 text-xl font-black tracking-tight lg:w-60">
+          <Link href="/" className="shrink-0 text-xl font-bold tracking-tight lg:w-60">
             <span className="bg-[linear-gradient(transparent_55%,var(--mark)_55%)] px-0.5">dig.</span>
           </Link>
           <div className="flex flex-1 justify-end lg:justify-start">

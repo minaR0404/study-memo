@@ -85,7 +85,6 @@ goals/01-react-practical/
 ```markdown
 ---
 title: フォーム入力の扱い
-done: false                   # ブラウザのチェックで切り替わる
 scene: 案件でどんな場面で使うか（1文）
 check:                        # 説明できるか確認する問いと答え（3つまで）
   - q: 入力値はどこに保存されている？

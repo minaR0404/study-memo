@@ -19,7 +19,6 @@ export type GoalItem = {
   slug: string;
   href: string;
   title: string;
-  done: boolean;
   /** 案件でどんな場面で使うか */
   scene?: string;
   /** 説明できるか確認する問い */
@@ -81,7 +80,6 @@ function readItem(goal: string, item: string, tree = getTree()): GoalItem {
     slug: item,
     href: `/goals/${goal}/${item}`,
     title: data.title ?? item,
-    done: Boolean(data.done),
     scene: data.scene,
     check: check.map((c) => (typeof c === "string" ? { q: c } : c)),
     notes: ((data.notes ?? []) as string[]).map((p) => {
@@ -117,7 +115,3 @@ export function getGoalsForNote(noteHref: string): Goal[] {
   return getGoals().filter((g) => g.items.some((it) => it.notes.some((n) => n.href === noteHref)));
 }
 
-export function progress(goal: Goal) {
-  const done = goal.items.filter((i) => i.done).length;
-  return { done, total: goal.items.length };
-}

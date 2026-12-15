@@ -14,7 +14,7 @@ function decode(p: string) {
   }
 }
 
-export type GoalSummary = { slug: string; title: string; done: number; total: number };
+export type GoalSummary = { slug: string; title: string };
 
 function Label({ children }: { children: React.ReactNode }) {
   return <p className="mb-1 px-2 text-xs font-bold text-muted">{children}</p>;
@@ -44,9 +44,6 @@ export function Sidebar({
             <li key={g.slug}>
               <Link href={`/goals/${g.slug}`} className={linkClass(current === `/goals/${g.slug}`)}>
                 <span className="truncate">{g.title}</span>
-                <span className="shrink-0 font-mono text-xs text-muted">
-                  {g.done}/{g.total}
-                </span>
               </Link>
             </li>
           ))}

@@ -1,6 +1,5 @@
 ---
 title: useEffectとAPIからのデータ取得
-done: false
 scene: 画面を開いたら、ユーザー一覧をAPIから取ってきて表示する。
 check:
   - q: 'useEffect の依存配列が [] だと、いつ実行される？'
