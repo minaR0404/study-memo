@@ -14,15 +14,59 @@ function decode(p: string) {
   }
 }
 
-export function Sidebar({ tree, pathname }: { tree: Node[]; pathname: string }) {
+export type GoalSummary = { slug: string; title: string; done: number; total: number };
+
+function Label({ children }: { children: React.ReactNode }) {
+  return <p className="mb-1 px-2 text-xs font-medium text-muted">{children}</p>;
+}
+
+export function Sidebar({
+  tree,
+  goals,
+  pathname,
+}: {
+  tree: Node[];
+  goals: GoalSummary[];
+  pathname: string;
+}) {
   const current = decode(pathname);
+  const linkClass = (active: boolean) =>
+    `flex items-center justify-between gap-2 rounded-md px-2 py-1.5 ${
+      active ? "bg-hover font-medium text-fg" : "text-fg-2 hover:bg-hover hover:text-fg"
+    }`;
+
   return (
-    <nav className="text-sm">
-      <ul className="space-y-px">
-        {tree.map((n) => (
-          <Item key={n.slug.join("/")} node={n} current={current} depth={0} />
-        ))}
-      </ul>
+    <nav className="space-y-6 text-sm">
+      <section>
+        <Label>ゴール</Label>
+        <ul className="space-y-px">
+          {goals.map((g) => (
+            <li key={g.slug}>
+              <Link href={`/goals/${g.slug}`} className={linkClass(current === `/goals/${g.slug}`)}>
+                <span className="truncate">{g.title}</span>
+                <span className="shrink-0 font-mono text-xs text-muted">
+                  {g.done}/{g.total}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <Label>ノート</Label>
+        <ul className="space-y-px">
+          {tree.map((n) => (
+            <Item key={n.slug.join("/")} node={n} current={current} depth={0} />
+          ))}
+        </ul>
+      </section>
+
+      <section className="border-t border-line pt-4">
+        <Link href="/history" className={linkClass(current === "/history")}>
+          履歴
+        </Link>
+      </section>
     </nav>
   );
 }

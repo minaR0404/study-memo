@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";
 import { getTree } from "@/lib/content";
+import { getGoals, progress } from "@/lib/goals";
 import { Shell } from "@/components/Shell";
 import "./globals.css";
 
@@ -18,10 +19,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const tree = getTree();
+  const goals = getGoals().map((g) => ({ slug: g.slug, title: g.title, ...progress(g) }));
   return (
     <html lang="ja" className={`${body.variable} antialiased`}>
       <body className="min-h-dvh">
-        <Shell tree={tree}>{children}</Shell>
+        <Shell tree={tree} goals={goals}>
+          {children}
+        </Shell>
       </body>
     </html>
   );
