@@ -5,84 +5,77 @@ import { useOptimistic, useTransition } from "react";
 import { setGoalItemDone } from "@/app/goals/actions";
 import type { GoalItem } from "@/lib/goals";
 
-export function GoalChecklist({ slug, items }: { slug: string; items: GoalItem[] }) {
+/** チェック状態を楽観的に切り替えて、ファイルに保存する */
+function useDoneToggle<T extends { done: boolean }>(goal: string, items: (T & { slug: string })[]) {
   const [, startTransition] = useTransition();
   const [optimistic, setOptimistic] = useOptimistic(
     items,
-    (state, { index, done }: { index: number; done: boolean }) =>
-      state.map((it, i) => (i === index ? { ...it, done } : it)),
+    (state, { slug, done }: { slug: string; done: boolean }) =>
+      state.map((it) => (it.slug === slug ? { ...it, done } : it)),
   );
-
-  const toggle = (index: number) => {
-    const done = !optimistic[index].done;
+  const toggle = (slug: string, done: boolean) =>
     startTransition(async () => {
-      setOptimistic({ index, done });
-      await setGoalItemDone(slug, index, done);
+      setOptimistic({ slug, done });
+      await setGoalItemDone(goal, slug, done);
     });
-  };
+  return [optimistic, toggle] as const;
+}
 
-  const doneCount = optimistic.filter((i) => i.done).length;
+function CheckBox({ done, onClick }: { done: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={done ? "未完了に戻す" : "完了にする"}
+      className={`grid size-5 shrink-0 place-items-center rounded border transition-colors ${
+        done ? "border-fg bg-fg text-bg" : "border-muted hover:border-fg-2"
+      }`}
+    >
+      {done && (
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M2.5 6.5l2.5 2.5 4.5-6" />
+        </svg>
+      )}
+    </button>
+  );
+}
 
+/** ゴールページの項目一覧 */
+export function GoalChecklist({ goal, items }: { goal: string; items: GoalItem[] }) {
+  const [list, toggle] = useDoneToggle(goal, items);
   return (
     <>
-      <ProgressBar done={doneCount} total={optimistic.length} />
-      <ul className="mt-6 divide-y divide-line border-y border-line">
-        {optimistic.map((item, i) => (
-          <li key={i} className="flex gap-3 px-2 py-4">
-            <button
-              type="button"
-              onClick={() => toggle(i)}
-              aria-label={item.done ? "未完了に戻す" : "完了にする"}
-              className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded border transition-colors ${
-                item.done ? "border-fg bg-fg text-bg" : "border-line hover:border-fg-2"
-              }`}
-            >
-              {item.done && (
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M2.5 6.5l2.5 2.5 4.5-6" />
-                </svg>
-              )}
-            </button>
-            <div className="min-w-0 flex-1">
-              <p className={item.done ? "text-muted line-through" : "font-medium"}>{item.title}</p>
-              {item.scene && <p className="mt-1 text-sm text-fg-2">{item.scene}</p>}
-              {item.check.length > 0 && (
-                <details className="group mt-2 text-sm">
-                  <summary className="cursor-pointer list-none text-muted hover:text-fg">
-                    <span className="inline-block transition-transform group-open:rotate-90">▸</span> 説明できる？（
-                    {item.check.length}問）
-                  </summary>
-                  <ul className="mt-1.5 list-disc space-y-1 pl-6 text-fg-2">
-                    {item.check.map((q) => (
-                      <li key={q}>{q}</li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-              {item.notes.length > 0 && (
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {item.notes.map((n) =>
-                    n.exists ? (
-                      <Link
-                        key={n.href}
-                        href={n.href}
-                        className="rounded border border-line px-2 py-0.5 text-xs text-fg-2 hover:bg-hover hover:text-fg"
-                      >
-                        {n.title}
-                      </Link>
-                    ) : (
-                      <span key={n.href} className="rounded border border-dashed border-line px-2 py-0.5 text-xs text-muted">
-                        {n.title}（未作成）
-                      </span>
-                    ),
-                  )}
-                </div>
-              )}
-            </div>
+      <ProgressBar done={list.filter((i) => i.done).length} total={list.length} />
+      <ol className="mt-6 divide-y divide-line border-y border-line">
+        {list.map((item, i) => (
+          <li key={item.slug} className="flex items-start gap-3 px-2 py-4">
+            <span className="mt-0.5">
+              <CheckBox done={item.done} onClick={() => toggle(item.slug, !item.done)} />
+            </span>
+            <Link href={item.href} className="group min-w-0 flex-1">
+              <span className={`block ${item.done ? "text-muted line-through" : "font-medium group-hover:underline"}`}>
+                {i + 1}. {item.title}
+              </span>
+              {item.scene && <span className="mt-1 block text-sm text-fg-2">{item.scene}</span>}
+            </Link>
+            <svg width="12" height="12" viewBox="0 0 10 10" className="mt-1.5 shrink-0 text-muted">
+              <path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.3" />
+            </svg>
           </li>
         ))}
-      </ul>
+      </ol>
     </>
+  );
+}
+
+/** 項目ページの「説明できた」チェック */
+export function ItemDoneToggle({ goal, item }: { goal: string; item: { slug: string; done: boolean } }) {
+  const [[current], toggle] = useDoneToggle(goal, [item]);
+  return (
+    <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-line px-3 py-1.5 text-sm hover:bg-hover">
+      <CheckBox done={current.done} onClick={() => toggle(current.slug, !current.done)} />
+      {current.done ? "説明できた" : "説明できたらチェック"}
+    </label>
   );
 }
 

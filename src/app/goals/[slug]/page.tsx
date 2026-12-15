@@ -35,7 +35,7 @@ export default async function GoalPage(props: PageProps<"/goals/[slug]">) {
         </div>
       )}
       <div className="mt-8">
-        <GoalChecklist slug={goal.slug} items={goal.items} />
+        <GoalChecklist goal={goal.slug} items={goal.items} />
       </div>
     </div>
   );
