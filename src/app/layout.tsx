@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_JP } from "next/font/google";
+import { Zen_Kaku_Gothic_New } from "next/font/google";
 import { getTree } from "@/lib/content";
 import { getGoals } from "@/lib/goals";
 import { Shell } from "@/components/Shell";
 import "./globals.css";
 
-const body = IBM_Plex_Sans_JP({
+const body = Zen_Kaku_Gothic_New({
   variable: "--nf-body",
   subsets: ["latin"],
   weight: ["400", "500", "700"],
