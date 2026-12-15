@@ -20,7 +20,7 @@ export default function HistoryPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-8 lg:px-10">
-      <h1 className="text-2xl font-bold lg:text-3xl">履歴</h1>
+      <h1 className="text-2xl font-bold tracking-tight lg:text-[2rem]">履歴</h1>
       <p className="mt-2 text-sm text-muted">追加日の新しい順に {entries.length} ページ</p>
       <HistoryList entries={entries} />
     </div>

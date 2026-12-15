@@ -55,9 +55,9 @@ export function ColumnView({ tree }: { tree: Node[] }) {
                   onDoubleClick={() => !node.isDir && router.push(hrefOf(node.slug))}
                   className={`flex w-full items-center gap-2 rounded-md px-3 py-2 text-left ${
                     isTip
-                      ? "bg-fg text-bg"
+                      ? "bg-accent text-bg"
                       : isSelected
-                        ? "bg-hover font-medium text-fg"
+                        ? "bg-accent-soft font-bold text-accent"
                         : "text-fg-2 hover:bg-hover hover:text-fg"
                   }`}
                 >
@@ -86,7 +86,7 @@ export function ColumnView({ tree }: { tree: Node[] }) {
           {preview.description && <p className="mt-2 text-sm text-fg-2">{preview.description}</p>}
           <Link
             href={hrefOf(preview.slug)}
-            className="mt-5 inline-flex items-center gap-1.5 rounded-md bg-fg px-4 py-2 text-sm text-bg hover:opacity-85"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-md bg-accent px-4 py-2 text-sm text-bg hover:opacity-85"
           >
             開く
             <svg width="10" height="10" viewBox="0 0 10 10">

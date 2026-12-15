@@ -1,6 +1,5 @@
 ---
 title: コンポーネント・props・state
-done: false
 scene: 一覧の1行を部品に切り出し、検索欄の入力値を state で持つ。
 check:
   - q: コンポーネントとは何？

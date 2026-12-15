@@ -1,6 +1,5 @@
 ---
 title: TypeScriptの型が読める
-done: false
 scene: 既存コードの型を見て、何が渡ってくるのか分かる。
 check:
   - q: "email?: string の ? の意味は？"

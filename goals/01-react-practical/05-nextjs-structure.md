@@ -1,6 +1,5 @@
 ---
 title: Next.jsの基本構成
-done: false
 scene: 一覧・詳細・登録のページを、どこにファイルを置けば作れるか分かる。
 check:
   - q: /users/123 を表示するのはどのファイル？

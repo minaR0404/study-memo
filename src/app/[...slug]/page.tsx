@@ -49,7 +49,7 @@ export default async function Page(props: PageProps<"/[...slug]">) {
           ))}
         </nav>
 
-        <h1 className="text-2xl font-bold lg:text-3xl">{node.title}</h1>
+        <h1 className="text-2xl font-bold tracking-tight lg:text-[2rem]">{node.title}</h1>
 
         {node.isDir ? (
           <div className="mt-6">
