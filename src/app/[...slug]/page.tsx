@@ -33,8 +33,8 @@ export default async function Page(props: PageProps<"/[...slug]">) {
   const trail = getTrail(tree, slug).slice(0, -1);
 
   return (
-    <div className="mx-auto flex max-w-[69rem] justify-center gap-16 px-5 py-8 lg:px-12 lg:py-10">
-      <article className="min-w-0 max-w-[45rem] flex-1">
+    <div className="grid grid-cols-[minmax(0,45rem)] justify-center gap-12 px-5 py-8 lg:px-12 lg:py-10 xl:grid-cols-[1fr_minmax(0,45rem)_1fr]">
+      <article className="min-w-0 xl:col-start-2">
         <nav className="mb-4 flex flex-wrap items-center gap-1 text-sm text-muted">
           <Link href="/" className="hover:text-fg">
             Home
@@ -81,7 +81,7 @@ export default async function Page(props: PageProps<"/[...slug]">) {
       </article>
 
       {!node.isDir && doc.headings.length > 1 && (
-        <aside className="hidden w-56 shrink-0 xl:block">
+        <aside className="hidden w-52 xl:block">
           <ul className="sticky top-10 space-y-1.5 border-l border-line text-[13px]">
             {doc.headings.map((h) => (
               <li key={h.id} style={{ paddingLeft: h.depth === 3 ? "1.5rem" : "0.75rem" }}>
