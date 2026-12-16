@@ -30,7 +30,7 @@ export default async function GoalItemPage(props: PageProps<"/goals/[slug]/[item
   const next = goal.items[index + 1];
 
   return (
-    <div className="mx-auto max-w-[56rem] px-5 py-8 lg:px-12 lg:py-10">
+    <div className="mx-auto max-w-[61rem] px-5 py-8 lg:px-12 lg:py-10">
       <nav className="mb-4 flex flex-wrap items-center gap-1 text-sm text-muted">
         <Link href="/goals" className="hover:text-fg">
           ゴール

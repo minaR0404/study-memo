@@ -33,7 +33,7 @@ export default async function Page(props: PageProps<"/[...slug]">) {
   const trail = getTrail(tree, slug).slice(0, -1);
 
   return (
-    <div className="grid grid-cols-[minmax(0,50rem)] justify-center gap-12 px-5 py-8 lg:px-12 lg:py-10 xl:grid-cols-[1fr_minmax(0,50rem)_1fr]">
+    <div className="grid grid-cols-[minmax(0,55rem)] justify-center gap-12 px-5 py-8 lg:px-12 lg:py-10 xl:grid-cols-[1fr_minmax(0,55rem)_1fr]">
       <article className="min-w-0 xl:col-start-2">
         <nav className="mb-4 flex flex-wrap items-center gap-1 text-sm text-muted">
           <Link href="/" className="hover:text-fg">
