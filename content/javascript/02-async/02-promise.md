@@ -4,6 +4,9 @@ description: 「あとで届く値」を表すオブジェクト。
 tags: [javascript, 非同期]
 created: 2026-12-16
 updated: 2026-12-16
+related:
+  - javascript/02-async/01-async-await
+  - javascript/02-async/03-fetch
 ---
 
 ## ポイント

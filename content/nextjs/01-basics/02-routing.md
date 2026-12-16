@@ -3,7 +3,11 @@ title: ルーティング
 description: フォルダを作るとページが増える。[id] で動的なURL。
 tags: [nextjs]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
+related:
+  - nextjs/01-basics/01-project-structure
+  - javascript/02-async/01-async-await
+  - javascript/01-basics/04-destructuring
 ---
 
 ## ポイント

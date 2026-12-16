@@ -4,6 +4,9 @@ description: 省略できるプロパティ。値がない（undefined）こと�
 tags: [typescript]
 created: 2026-12-16
 updated: 2026-12-16
+related:
+  - typescript/01-basics/02-type-and-interface
+  - typescript/01-basics/03-union-type
 ---
 
 ## ポイント

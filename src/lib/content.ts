@@ -28,6 +28,8 @@ export type Doc = {
   updated?: string;
   tags: string[];
   headings: Heading[];
+  /** 関連ノート（frontmatter の related） */
+  related: NoteLink[];
 };
 
 function parseOrder(name: string): number {
@@ -156,7 +158,7 @@ export function getDoc(tree: Node[], slug: string[]): Doc | null {
     ? path.join(CONTENT_DIR, ...slug, INDEX_FILE)
     : path.join(CONTENT_DIR, ...slug) + ".md";
   if (!fs.existsSync(file)) {
-    return { node, body: "", tags: [], headings: [] };
+    return { node, body: "", tags: [], headings: [], related: [] };
   }
   const { data, content } = readFrontmatter(file);
   return {
@@ -165,7 +167,20 @@ export function getDoc(tree: Node[], slug: string[]): Doc | null {
     updated: toDate(data.updated),
     tags: Array.isArray(data.tags) ? data.tags : [],
     headings: extractHeadings(content),
+    related: toNoteLinks(tree, data.related),
   };
+}
+
+export type NoteLink = { href: string; title: string; exists: boolean };
+
+/** content/ からのパス（.md なし）の配列を、リンク情報に変換する */
+export function toNoteLinks(tree: Node[], paths: unknown): NoteLink[] {
+  if (!Array.isArray(paths)) return [];
+  return paths.map((p: string) => {
+    const slug = p.split("/");
+    const node = findNode(tree, slug);
+    return { href: href(slug), title: node?.title ?? p, exists: Boolean(node) };
+  });
 }
 
 export type SearchEntry = {

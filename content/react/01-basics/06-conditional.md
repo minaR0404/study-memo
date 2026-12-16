@@ -4,6 +4,9 @@ description: 状態によって表示を切り替える。
 tags: [react]
 created: 2026-12-16
 updated: 2026-12-16
+related:
+  - react/01-basics/02-jsx
+  - react/03-practice/01-fetch-data
 ---
 
 ## ポイント

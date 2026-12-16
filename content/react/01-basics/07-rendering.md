@@ -4,6 +4,10 @@ description: state や props が変わると、コンポーネントが実行し
 tags: [react]
 created: 2026-12-16
 updated: 2026-12-16
+related:
+  - react/02-hooks/01-use-state
+  - react/01-basics/03-props
+  - react/01-basics/05-event
 ---
 
 ## ポイント

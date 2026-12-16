@@ -4,6 +4,9 @@ description: オブジェクトや配列から、中身を取り出して変数�
 tags: [javascript]
 created: 2026-12-16
 updated: 2026-12-16
+related:
+  - react/01-basics/03-props
+  - react/02-hooks/01-use-state
 ---
 
 ## ポイント
