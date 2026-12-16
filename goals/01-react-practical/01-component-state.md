@@ -10,8 +10,16 @@ check:
     a: コンポーネントが再レンダリングされ、画面が新しい値で描き直される。
 notes:
   - react/01-basics/01-component
+  - react/01-basics/02-jsx
   - react/01-basics/03-props
   - react/02-hooks/01-use-state
+  - react/01-basics/07-rendering
+  - react/01-basics/05-event
+  - react/01-basics/04-list-key
+  - javascript/01-basics/02-array-methods
+  - javascript/01-basics/04-destructuring
+  - javascript/01-basics/03-arrow-function
+  - react/01-basics/08-fragment
 ---
 
 ## 案件ではこう使う
