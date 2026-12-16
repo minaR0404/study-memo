@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { flattenAll, getDoc, getTrail, getTree, href } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
+import { NoteLinks } from "@/components/NoteLinks";
 import { FolderList } from "@/components/FolderList";
 import { getGoalsForNote } from "@/lib/goals";
 
@@ -76,6 +77,7 @@ export default async function Page(props: PageProps<"/[...slug]">) {
             <div className="mt-6">
               <Markdown>{doc.body}</Markdown>
             </div>
+            <NoteLinks links={doc.related} />
           </>
         )}
       </article>

@@ -4,6 +4,9 @@ description: 余計なタグを増やさずに、複数の要素をまとめる�
 tags: [react]
 created: 2026-12-16
 updated: 2026-12-16
+related:
+  - react/01-basics/01-component
+  - react/01-basics/04-list-key
 ---
 
 ## ポイント

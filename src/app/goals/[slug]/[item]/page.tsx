@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGoal, listGoalSlugs, listItemSlugs } from "@/lib/goals";
 import { Markdown } from "@/components/Markdown";
+import { NoteLinks } from "@/components/NoteLinks";
 
 export const instant = false;
 
@@ -100,32 +101,7 @@ export default async function GoalItemPage(
           </section>
         )}
 
-        {item.notes.length > 0 && (
-          <section className="mt-10">
-            <h2 className="text-lg font-bold">分からなければ</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {item.notes.map((n) =>
-                n.exists ? (
-                  <li key={n.href}>
-                    <Link
-                      href={n.href}
-                      className="block rounded-md border border-line px-3 py-1.5 text-sm hover:bg-hover"
-                    >
-                      {n.title}
-                    </Link>
-                  </li>
-                ) : (
-                  <li
-                    key={n.href}
-                    className="rounded-md border border-dashed border-line px-3 py-1.5 text-sm text-muted"
-                  >
-                    {n.title}（未作成）
-                  </li>
-                ),
-              )}
-            </ul>
-          </section>
-        )}
+        <NoteLinks links={item.notes} />
 
         <nav className="mt-14 grid gap-3 border-t border-line pt-6 text-sm sm:grid-cols-2">
           {prev ? (

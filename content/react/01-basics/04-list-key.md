@@ -4,6 +4,10 @@ description: 配列を map で並べる。各要素には key が必要。
 tags: [react]
 created: 2026-12-16
 updated: 2026-12-16
+related:
+  - javascript/01-basics/02-array-methods
+  - javascript/01-basics/03-arrow-function
+  - react/01-basics/02-jsx
 ---
 
 ## ポイント

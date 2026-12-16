@@ -4,6 +4,10 @@ description: クリックや入力に反応する。onClick や onChange に関�
 tags: [react]
 created: 2026-12-16
 updated: 2026-12-16
+related:
+  - javascript/01-basics/03-arrow-function
+  - react/02-hooks/01-use-state
+  - react/03-practice/02-form
 ---
 
 ## ポイント

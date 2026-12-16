@@ -3,7 +3,10 @@ title: 型注釈と型推論
 description: "型は「: 型」で書く。書かなくても推論されることが多い。"
 tags: [typescript]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
+related:
+  - typescript/01-basics/02-type-and-interface
+  - typescript/01-basics/05-function-type
 ---
 
 ## ポイント

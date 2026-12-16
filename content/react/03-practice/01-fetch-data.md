@@ -3,7 +3,16 @@ title: APIからデータ取得
 description: useEffect + fetch でデータを取ってきて表示する。
 tags: [react, api]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
+related:
+  - react/02-hooks/02-use-effect
+  - react/02-hooks/01-use-state
+  - javascript/02-async/03-fetch
+  - javascript/02-async/02-promise
+  - react/01-basics/06-conditional
+  - react/01-basics/04-list-key
+  - typescript/02-reading-types/01-generics
+  - nextjs/01-basics/03-server-client-components
 ---
 
 ## ポイント

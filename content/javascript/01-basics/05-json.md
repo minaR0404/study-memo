@@ -4,6 +4,8 @@ description: データをやり取りするための文字列の形式。
 tags: [javascript]
 created: 2026-12-16
 updated: 2026-12-16
+related:
+  - javascript/02-async/03-fetch
 ---
 
 ## ポイント

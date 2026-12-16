@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { findNode, getTree, href } from "./content";
+import { getTree, toNoteLinks, type NoteLink } from "./content";
 
 /**
  * goals/
@@ -12,7 +12,7 @@ import { findNode, getTree, href } from "./content";
 export const GOALS_DIR = path.join(process.cwd(), "goals");
 const INDEX = "index.md";
 
-export type GoalNoteLink = { href: string; title: string; exists: boolean };
+export type GoalNoteLink = NoteLink;
 export type CheckQuestion = { q: string; a?: string };
 
 export type GoalItem = {
@@ -82,10 +82,7 @@ function readItem(goal: string, item: string, tree = getTree()): GoalItem {
     title: data.title ?? item,
     scene: data.scene,
     check: check.map((c) => (typeof c === "string" ? { q: c } : c)),
-    notes: ((data.notes ?? []) as string[]).map((p) => {
-      const node = findNode(tree, p.split("/"));
-      return { href: href(p.split("/")), title: node?.title ?? p, exists: Boolean(node) };
-    }),
+    notes: toNoteLinks(tree, data.notes),
     body: content,
   };
 }

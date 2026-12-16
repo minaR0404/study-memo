@@ -3,7 +3,9 @@ title: ユニオン型
 description: 「AまたはB」を表す型。
 tags: [typescript]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
+related:
+  - typescript/01-basics/02-type-and-interface
 ---
 
 ## ポイント

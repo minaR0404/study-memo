@@ -48,6 +48,8 @@ description: 一言で説明（1行。タイトルの下に表示される）
 tags: [react, hooks]
 created: YYYY-MM-DD   # 追加日。履歴ページに使う。変えない
 updated: YYYY-MM-DD
+related:              # 本文に出てくる語句のノート（content/ からのパス、.md なし）。下に「分からなければ」として並ぶ
+  - react/01-basics/07-rendering
 ---
 
 ## ポイント
@@ -71,6 +73,7 @@ updated: YYYY-MM-DD
 - description に `` ` `` を使わない（YAMLが壊れる）
 - コードブロックには言語（`tsx`, `ts`, `js`, `bash`）を付ける
 - 編集したら `updated` を更新。ユーザーが書き足した部分は消さない
+- 本文に別のノートの語句が出てきたら `related` に追加する。ノートがなければ先に作る
 
 ## ゴール（goals/）
 

@@ -3,7 +3,9 @@ title: create-next-app
 description: Next.jsプロジェクトの雛形を作る公式ツール。
 tags: [nextjs, ツール]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
+related:
+  - nextjs/01-basics/01-project-structure
 ---
 
 ## ポイント

@@ -3,7 +3,11 @@ title: props
 description: 親から子コンポーネントへ渡す値。
 tags: [react]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
+related:
+  - react/01-basics/01-component
+  - javascript/01-basics/04-destructuring
+  - typescript/01-basics/01-type-annotation
 ---
 
 ## ポイント

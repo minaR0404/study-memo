@@ -3,7 +3,10 @@ title: フォルダ構成
 description: "app/ の中のフォルダがそのままURLになる。"
 tags: [nextjs]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
+related:
+  - nextjs/01-basics/02-routing
+  - nextjs/01-basics/04-layout
 ---
 
 ## ポイント

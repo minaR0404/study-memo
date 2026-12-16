@@ -3,7 +3,10 @@ title: ジェネリクス
 description: "<T> は「あとで決まる型」の入れ物。"
 tags: [typescript]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
+related:
+  - react/02-hooks/01-use-state
+  - javascript/01-basics/02-array-methods
 ---
 
 ## ポイント

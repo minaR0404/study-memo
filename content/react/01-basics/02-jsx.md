@@ -3,7 +3,11 @@ title: JSX
 description: JSの中にHTMLっぽくUIを書ける構文。
 tags: [react]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
+related:
+  - react/01-basics/01-component
+  - react/01-basics/06-conditional
+  - react/01-basics/05-event
 ---
 
 ## ポイント
