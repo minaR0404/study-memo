@@ -21,7 +21,7 @@ export default async function GoalPage(props: PageProps<"/goals/[slug]">) {
   if (!goal) notFound();
 
   return (
-    <div className="mx-auto max-w-[64rem] px-5 py-8 lg:px-12 lg:py-10">
+    <div className="mx-auto max-w-[51rem] px-5 py-8 lg:px-12 lg:py-10">
       <nav className="mb-4 flex gap-1 text-sm text-muted">
         <Link href="/goals" className="hover:text-fg">
           ゴール
