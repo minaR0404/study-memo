@@ -53,6 +53,7 @@ export default async function GoalItemPage(
           {item.title}
         </h1>
         {item.scene && <p className="mt-2 text-fg-2">{item.scene}</p>}
+        <hr className="mt-8 border-line" />
 
         {item.body.trim() && (
           <div className="mt-8">

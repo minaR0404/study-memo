@@ -63,7 +63,8 @@ export default async function Page(props: PageProps<"/[...slug]">) {
         ) : (
           <>
             {node.description && <p className="mt-2 text-fg-2">{node.description}</p>}
-            <div className="mt-6">
+            <hr className="mt-8 border-line" />
+            <div className="mt-8">
               <Markdown>{doc.body}</Markdown>
             </div>
             <NoteLinks links={doc.related} />
