@@ -11,7 +11,9 @@ check:
 notes:
   - typescript/01-basics/01-type-annotation
   - typescript/01-basics/02-type-and-interface
+  - typescript/01-basics/04-optional
   - typescript/01-basics/03-union-type
+  - typescript/01-basics/05-function-type
   - typescript/02-reading-types/01-generics
   - typescript/02-reading-types/02-react-types
 ---

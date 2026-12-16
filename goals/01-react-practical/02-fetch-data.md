@@ -10,8 +10,13 @@ check:
     a: Promise（通信などの結果）が届くのを待っている。
 notes:
   - react/02-hooks/02-use-effect
-  - javascript/02-async/01-async-await
   - react/03-practice/01-fetch-data
+  - javascript/02-async/03-fetch
+  - javascript/02-async/01-async-await
+  - javascript/02-async/02-promise
+  - react/02-hooks/01-use-state
+  - react/01-basics/06-conditional
+  - typescript/02-reading-types/01-generics
 ---
 
 ## 案件ではこう使う

@@ -11,6 +11,7 @@ check:
 notes:
   - nextjs/01-basics/01-project-structure
   - nextjs/01-basics/02-routing
+  - nextjs/01-basics/04-layout
   - nextjs/01-basics/03-server-client-components
 ---
 
