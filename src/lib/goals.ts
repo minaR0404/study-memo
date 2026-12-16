@@ -107,8 +107,3 @@ export function getGoals(): Goal[] {
     .filter((g): g is Goal => g !== null);
 }
 
-/** あるノートを含むゴール (ノートページの逆リンク用) */
-export function getGoalsForNote(noteHref: string): Goal[] {
-  return getGoals().filter((g) => g.items.some((it) => it.notes.some((n) => n.href === noteHref)));
-}
-
