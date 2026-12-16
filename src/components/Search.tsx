@@ -254,7 +254,7 @@ export function SearchView() {
   };
 
   return (
-    <div className="mx-auto max-w-[47.5rem] px-5 pt-10 pb-24 lg:pt-16">
+    <div className="mx-auto max-w-[52.5rem] px-5 pt-10 pb-24 lg:pt-16">
       <h1 className="mb-6 text-2xl font-bold tracking-tight lg:text-[2rem]">
         検索
       </h1>
