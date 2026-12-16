@@ -63,8 +63,15 @@ body {
 
 /* ───────── Article ───────── */
 .prose {
+  font-size: 1rem;
   line-height: 1.9;
   color: var(--fg-2);
+}
+/* 広い画面では本文を少し大きく */
+@media (min-width: 1280px) {
+  .prose {
+    font-size: 1.0625rem;
+  }
 }
 .prose > :first-child {
   margin-top: 0 !important;
@@ -76,7 +83,7 @@ body {
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--fg);
-  margin-top: 2.4em;
+  margin-top: 2em;
   line-height: 1.4;
 }
 .prose h3 {
