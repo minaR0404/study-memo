@@ -12,12 +12,12 @@ notes:
   - react/02-hooks/02-use-effect
   - react/03-practice/01-fetch-data
   - javascript/02-async/03-fetch
-  - javascript/02-async/01-async-await
-  - javascript/02-async/02-promise
-  - react/01-basics/09-state
+  - javascript/02-async/02-async-await
+  - javascript/02-async/01-promise
+  - react/01-basics/06-state
   - react/02-hooks/01-use-state
-  - react/01-basics/11-render
-  - react/01-basics/06-conditional
+  - react/01-basics/07-render
+  - react/01-basics/10-conditional
   - typescript/02-reading-types/01-generics
 ---
 

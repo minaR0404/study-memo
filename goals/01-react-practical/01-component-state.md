@@ -11,18 +11,18 @@ check:
 notes:
   - react/01-basics/01-component
   - react/01-basics/02-jsx
-  - react/01-basics/03-props
-  - react/01-basics/10-parent-child
-  - react/01-basics/09-state
+  - react/01-basics/05-props
+  - react/01-basics/04-parent-child
+  - react/01-basics/06-state
   - react/02-hooks/01-use-state
-  - react/01-basics/11-render
-  - react/01-basics/07-rendering
-  - react/01-basics/05-event
-  - react/01-basics/04-list-key
+  - react/01-basics/07-render
+  - react/01-basics/08-re-render
+  - react/01-basics/09-event
+  - react/01-basics/11-list-key
   - javascript/01-basics/02-array-methods
   - javascript/01-basics/04-destructuring
   - javascript/01-basics/03-arrow-function
-  - react/01-basics/08-fragment
+  - react/01-basics/03-fragment
 ---
 
 ## 案件ではこう使う

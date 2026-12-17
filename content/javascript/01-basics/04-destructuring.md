@@ -5,7 +5,7 @@ tags: [javascript]
 created: 2026-12-16
 updated: 2026-12-16
 related:
-  - react/01-basics/03-props
+  - react/01-basics/05-props
   - react/02-hooks/01-use-state
 ---
 

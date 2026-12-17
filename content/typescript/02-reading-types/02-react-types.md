@@ -5,8 +5,8 @@ tags: [typescript, react]
 created: 2026-12-14
 updated: 2026-12-16
 related:
-  - react/01-basics/03-props
-  - react/01-basics/05-event
+  - react/01-basics/05-props
+  - react/01-basics/09-event
   - react/03-practice/02-form
   - typescript/01-basics/05-function-type
   - typescript/02-reading-types/01-generics

@@ -7,9 +7,9 @@ updated: 2026-12-17
 related:
   - react/01-basics/01-component
   - react/01-basics/02-jsx
-  - react/01-basics/07-rendering
+  - react/01-basics/08-re-render
   - react/02-hooks/02-use-effect
-  - react/01-basics/05-event
+  - react/01-basics/09-event
 ---
 
 ## ポイント

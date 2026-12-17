@@ -36,6 +36,7 @@ content/react/            ← トピック（_index.md の order で並ぶ）
 
 - フォルダ名・ファイル名は**半角英小文字とハイフン**（URLになる）。表示名は frontmatter の `title`
 - 並び順はファイル名先頭の数字（`01-`）。トピックだけは `_index.md` の `order`
+- 章の中は**学ぶ順**（前提になる概念が先。関連するページは隣に置く）。途中に入れるときは番号を振り直し、`related` / `notes` のパスも全部直す
 - 新しいフォルダには必ず `_index.md`（title）を置く
 - トップレベルに `history` / `goals` / `search` / `api` という名前のフォルダは作らない（アプリのページと衝突する）
 
@@ -49,7 +50,7 @@ tags: [react, hooks]
 created: YYYY-MM-DD   # 追加日。履歴ページに使う。変えない
 updated: YYYY-MM-DD
 related:              # 本文に出てくる語句のノート（content/ からのパス、.md なし）。下に「分からなければ」として並ぶ
-  - react/01-basics/07-rendering
+  - react/01-basics/08-re-render
 ---
 
 ## ポイント

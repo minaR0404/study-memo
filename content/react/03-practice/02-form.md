@@ -6,7 +6,7 @@ created: 2026-12-14
 updated: 2026-12-16
 related:
   - react/02-hooks/01-use-state
-  - react/01-basics/05-event
+  - react/01-basics/09-event
   - typescript/02-reading-types/02-react-types
 ---
 

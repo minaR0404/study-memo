@@ -5,7 +5,7 @@ tags: [javascript]
 created: 2026-12-16
 updated: 2026-12-16
 related:
-  - react/01-basics/05-event
+  - react/01-basics/09-event
   - javascript/01-basics/02-array-methods
   - react/02-hooks/01-use-state
 ---

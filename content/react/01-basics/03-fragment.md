@@ -6,7 +6,7 @@ created: 2026-12-16
 updated: 2026-12-16
 related:
   - react/01-basics/01-component
-  - react/01-basics/04-list-key
+  - react/01-basics/11-list-key
 ---
 
 ## ポイント

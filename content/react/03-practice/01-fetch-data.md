@@ -8,9 +8,9 @@ related:
   - react/02-hooks/02-use-effect
   - react/02-hooks/01-use-state
   - javascript/02-async/03-fetch
-  - javascript/02-async/02-promise
-  - react/01-basics/06-conditional
-  - react/01-basics/04-list-key
+  - javascript/02-async/01-promise
+  - react/01-basics/10-conditional
+  - react/01-basics/11-list-key
   - typescript/02-reading-types/01-generics
   - nextjs/01-basics/03-server-client-components
 ---

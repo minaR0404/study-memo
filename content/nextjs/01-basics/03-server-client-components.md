@@ -5,10 +5,10 @@ tags: [nextjs]
 created: 2026-12-14
 updated: 2026-12-17
 related:
-  - react/01-basics/11-render
+  - react/01-basics/07-render
   - react/02-hooks/01-use-state
-  - react/01-basics/05-event
-  - javascript/02-async/01-async-await
+  - react/01-basics/09-event
+  - javascript/02-async/02-async-await
   - react/03-practice/01-fetch-data
 ---
 

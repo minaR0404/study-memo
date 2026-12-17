@@ -6,7 +6,7 @@ created: 2026-12-16
 updated: 2026-12-16
 related:
   - nextjs/01-basics/01-project-structure
-  - react/01-basics/03-props
+  - react/01-basics/05-props
 ---
 
 ## ポイント

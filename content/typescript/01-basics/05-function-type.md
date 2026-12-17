@@ -6,8 +6,8 @@ created: 2026-12-16
 updated: 2026-12-16
 related:
   - typescript/01-basics/01-type-annotation
-  - react/01-basics/03-props
-  - react/01-basics/05-event
+  - react/01-basics/05-props
+  - react/01-basics/09-event
 ---
 
 ## ポイント
