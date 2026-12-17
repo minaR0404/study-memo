@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { Node } from "@/lib/content";
 import { Sidebar, type GoalSummary } from "./Sidebar";
 import { useSearchHotkey } from "./Search";
+import { useSidebarWidth } from "./useSidebarWidth";
 
 function Logo() {
   return (
@@ -30,16 +31,36 @@ export function Shell({
   const open = openAt === pathname;
   const setOpen = (v: boolean) => setOpenAt(v ? pathname : null);
   useSearchHotkey();
+  const { width, dragging, startDrag, reset } = useSidebarWidth();
 
   return (
     <div className="lg:flex">
       {/* PC: ロゴ・検索・メニューをまとめたサイドバー */}
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-side lg:flex">
+      <aside
+        style={{ width }}
+        className="sticky top-0 hidden h-dvh shrink-0 flex-col bg-side lg:flex"
+      >
         <div className="px-5 pt-4 pb-3">
           <Logo />
         </div>
         <div className="flex-1 overflow-y-auto px-3 pb-6">
           <Sidebar tree={tree} goals={goals} pathname={pathname} />
+        </div>
+        {/* 右端をドラッグで幅を変更。ダブルクリックで元に戻す */}
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="サイドバーの幅"
+          title="ドラッグで幅を変更（ダブルクリックで戻す）"
+          onPointerDown={startDrag}
+          onDoubleClick={reset}
+          className="group absolute inset-y-0 -right-1.5 z-10 w-3 cursor-col-resize"
+        >
+          <div
+            className={`mx-auto h-full w-0.5 transition-colors ${
+              dragging ? "bg-accent" : "group-hover:bg-accent/40"
+            }`}
+          />
         </div>
       </aside>
 
