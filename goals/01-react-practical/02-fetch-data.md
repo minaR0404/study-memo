@@ -16,6 +16,7 @@ notes:
   - javascript/02-async/02-promise
   - react/01-basics/09-state
   - react/02-hooks/01-use-state
+  - react/01-basics/11-render
   - react/01-basics/06-conditional
   - typescript/02-reading-types/01-generics
 ---

@@ -5,6 +5,7 @@ tags: [react, hooks]
 created: 2026-12-14
 updated: 2026-12-17
 related:
+  - react/01-basics/11-render
   - react/01-basics/09-state
   - react/01-basics/07-rendering
   - javascript/01-basics/04-destructuring

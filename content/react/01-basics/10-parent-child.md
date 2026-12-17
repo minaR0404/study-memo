@@ -5,6 +5,7 @@ tags: [react]
 created: 2026-12-17
 updated: 2026-12-17
 related:
+  - react/01-basics/11-render
   - react/01-basics/01-component
   - react/01-basics/03-props
   - react/01-basics/09-state
