@@ -5,6 +5,7 @@ tags: [react]
 created: 2026-12-14
 updated: 2026-12-17
 related:
+  - react/01-basics/10-parent-child
   - react/01-basics/09-state
   - react/01-basics/01-component
   - javascript/01-basics/04-destructuring

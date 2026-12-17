@@ -12,6 +12,7 @@ notes:
   - react/01-basics/01-component
   - react/01-basics/02-jsx
   - react/01-basics/03-props
+  - react/01-basics/10-parent-child
   - react/01-basics/09-state
   - react/02-hooks/01-use-state
   - react/01-basics/07-rendering

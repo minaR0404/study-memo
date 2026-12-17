@@ -3,8 +3,9 @@ title: コンポーネント
 description: UIの部品を返す関数。部品を組み合わせて画面を作る。
 tags: [react]
 created: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-17
 related:
+  - react/01-basics/10-parent-child
   - react/01-basics/02-jsx
   - react/01-basics/08-fragment
   - react/01-basics/03-props
