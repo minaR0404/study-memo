@@ -2,11 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Node } from "@/lib/content";
 import { Sidebar, type GoalSummary } from "./Sidebar";
 import { useSearchHotkey } from "./Search";
-import { useSidebarWidth } from "./useSidebarWidth";
+import {
+  setSidebarCollapsed,
+  toggleSidebar,
+  useSidebarCollapsed,
+  useSidebarWidth,
+} from "./useSidebarWidth";
+
+function PanelIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
+      <rect x="2" y="2.5" width="12" height="11" rx="2" />
+      <path d="M6 2.5v11" />
+    </svg>
+  );
+}
 
 function Logo() {
   return (
@@ -32,16 +46,49 @@ export function Shell({
   const setOpen = (v: boolean) => setOpenAt(v ? pathname : null);
   useSearchHotkey();
   const { width, dragging, startDrag, reset } = useSidebarWidth();
+  const collapsed = useSidebarCollapsed();
+
+  // Ctrl+\ / ⌘\ で開閉
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "\\") {
+        e.preventDefault();
+        toggleSidebar();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
     <div className="lg:flex">
       {/* PC: ロゴ・検索・メニューをまとめたサイドバー */}
+      {collapsed && (
+        <button
+          type="button"
+          onClick={() => setSidebarCollapsed(false)}
+          aria-label="サイドバーを開く"
+          title="サイドバーを開く（Ctrl+\）"
+          className="fixed top-3 left-3 z-30 hidden size-8 place-items-center rounded-md text-muted hover:bg-hover hover:text-fg lg:grid"
+        >
+          <PanelIcon />
+        </button>
+      )}
       <aside
         style={{ width }}
-        className="sticky top-0 hidden h-dvh shrink-0 flex-col bg-side lg:flex"
+        className={`sticky top-0 hidden h-dvh shrink-0 flex-col bg-side ${collapsed ? "" : "lg:flex"}`}
       >
-        <div className="px-5 pt-4 pb-3">
+        <div className="flex items-center justify-between pt-4 pr-3 pb-3 pl-5">
           <Logo />
+          <button
+            type="button"
+            onClick={() => setSidebarCollapsed(true)}
+            aria-label="サイドバーを閉じる"
+            title="サイドバーを閉じる（Ctrl+\）"
+            className="grid size-7 place-items-center rounded-md text-muted hover:bg-side-hover hover:text-fg"
+          >
+            <PanelIcon />
+          </button>
         </div>
         <div className="flex-1 overflow-y-auto px-3 pb-6">
           <Sidebar tree={tree} goals={goals} pathname={pathname} />

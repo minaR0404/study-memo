@@ -27,6 +27,23 @@ function save(w: number) {
 
 const clamp = (w: number) => Math.round(Math.min(MAX, Math.max(MIN, w)));
 
+const COLLAPSED_KEY = "dig:sidebar-collapsed";
+
+const isCollapsed = () => localStorage.getItem(COLLAPSED_KEY) === "1";
+
+export function setSidebarCollapsed(v: boolean) {
+  if (v) localStorage.setItem(COLLAPSED_KEY, "1");
+  else localStorage.removeItem(COLLAPSED_KEY);
+  listeners.forEach((l) => l());
+}
+
+export const toggleSidebar = () => setSidebarCollapsed(!isCollapsed());
+
+/** サイドバーを閉じているか（PC）。localStorage に保存 */
+export function useSidebarCollapsed() {
+  return useSyncExternalStore(subscribe, isCollapsed, () => false);
+}
+
 /** サイドバーの幅。ドラッグ中は state、離したら localStorage に保存 */
 export function useSidebarWidth() {
   const stored = useSyncExternalStore(subscribe, read, () => DEFAULT_WIDTH);
