@@ -6,7 +6,7 @@ created: 2026-12-14
 updated: 2026-12-16
 related:
   - javascript/01-basics/03-arrow-function
-  - react/01-basics/04-list-key
+  - react/01-basics/11-list-key
   - react/01-basics/02-jsx
 ---
 

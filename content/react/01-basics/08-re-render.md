@@ -3,11 +3,14 @@ title: 再レンダリング
 description: state や props が変わると、コンポーネントが実行し直されて画面が更新される。
 tags: [react]
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 related:
+  - react/01-basics/07-render
+  - react/01-basics/04-parent-child
+  - react/01-basics/06-state
   - react/02-hooks/01-use-state
-  - react/01-basics/03-props
-  - react/01-basics/05-event
+  - react/01-basics/05-props
+  - react/01-basics/09-event
 ---
 
 ## ポイント

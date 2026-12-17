@@ -3,8 +3,9 @@ title: useEffect
 description: 描画の後に、外部とやりとりする処理を書く。
 tags: [react, hooks]
 created: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-17
 related:
+  - react/01-basics/07-render
   - react/02-hooks/01-use-state
   - react/03-practice/01-fetch-data
 ---

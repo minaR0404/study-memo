@@ -3,11 +3,13 @@ title: useState
 description: コンポーネントに「覚えておく値（state）」を持たせる。
 tags: [react, hooks]
 created: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-17
 related:
-  - react/01-basics/07-rendering
+  - react/01-basics/07-render
+  - react/01-basics/06-state
+  - react/01-basics/08-re-render
   - javascript/01-basics/04-destructuring
-  - react/01-basics/05-event
+  - react/01-basics/09-event
   - javascript/01-basics/03-arrow-function
 ---
 
