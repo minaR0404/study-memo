@@ -10,6 +10,7 @@ check:
     a: フォーム送信でページがリロードされ、入力内容が消える。
 notes:
   - react/03-practice/02-form
+  - react/01-basics/09-state
   - react/02-hooks/01-use-state
   - react/01-basics/05-event
   - javascript/02-async/03-fetch
