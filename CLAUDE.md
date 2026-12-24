@@ -16,7 +16,7 @@
 
 | フォルダ | トピック |
 | --- | --- |
-| `web/` | Web基礎（HTML / CSS / ブラウザ） |
+| `web/` | Web基礎（表示の流れ / HTTP / 認証 / CORS / レンダリング方式） |
 | `javascript/` | JavaScript |
 | `typescript/` | TypeScript |
 | `react/` | React |
