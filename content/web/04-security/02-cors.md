@@ -3,12 +3,13 @@ title: CORS
 description: 別オリジンの API を呼んでいいか、サーバーが許可する仕組み。エラーの正体はブラウザのブロック。
 tags: [web, security]
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 related:
-  - web/04-cors/01-origin
-  - web/02-http/03-header
-  - web/02-http/01-method
+  - web/04-security/01-origin
+  - web/02-http/04-header
+  - web/02-http/02-method
   - javascript/02-async/03-fetch
+  - web/04-security/04-csrf
 ---
 
 ## ポイント

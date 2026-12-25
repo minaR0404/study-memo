@@ -3,10 +3,10 @@ title: オリジン
 description: スキーム・ドメイン・ポートの組み合わせ。ブラウザはこれで「同じサイトか」を判断する。
 tags: [web, security]
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 related:
-  - web/01-flow/02-url
-  - web/04-cors/02-cors
+  - web/01-network/01-url
+  - web/04-security/02-cors
 ---
 
 ## ポイント

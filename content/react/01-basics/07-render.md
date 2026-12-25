@@ -3,9 +3,9 @@ title: レンダリング
 description: コンポーネントの関数を実行して、画面に出す中身を作ること。描画とも言う。
 tags: [react]
 created: 2026-12-17
-updated: 2026-12-24
+updated: 2026-12-25
 related:
-  - web/01-flow/05-browser-paint
+  - web/05-rendering/01-browser-paint
   - react/01-basics/01-component
   - react/01-basics/02-jsx
   - react/01-basics/08-re-render

@@ -3,10 +3,10 @@ title: セッション
 description: ログイン情報をサーバーに保存し、Cookie の ID で本人を見分ける方式。
 tags: [web, auth]
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 related:
-  - web/03-auth/01-cookie
-  - web/03-auth/03-token
+  - web/02-http/05-cookie
+  - web/03-auth/02-token
 ---
 
 ## ポイント

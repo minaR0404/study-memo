@@ -3,9 +3,9 @@ title: ブラウザの画面描画
 description: 受け取った HTML と CSS から、ブラウザが画面を組み立てる。
 tags: [web, browser]
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 related:
-  - web/01-flow/04-request-response
+  - web/02-http/01-request-response
   - react/01-basics/07-render
 ---
 
