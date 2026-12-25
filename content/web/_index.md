@@ -1,5 +1,5 @@
 ---
 title: Web基礎
-description: URLを開いてから表示されるまで。HTTP・認証・CORS・レンダリング方式。
+description: ネットワーク・HTTP・認証・セキュリティ・レンダリング。
 order: 1
 ---

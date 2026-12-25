@@ -3,10 +3,11 @@ title: HTTPメソッド
 description: リクエストで「何をしたいか」を表す。GET は取得、POST は作成など。
 tags: [web, http]
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 related:
-  - web/01-flow/04-request-response
+  - web/02-http/01-request-response
   - javascript/02-async/03-fetch
+  - web/02-http/07-rest
 ---
 
 ## ポイント

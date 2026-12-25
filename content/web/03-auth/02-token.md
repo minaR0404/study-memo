@@ -3,11 +3,12 @@ title: トークン認証（JWT）
 description: 本人情報を書き込んだ「通行証」を渡し、毎回それを見せる方式。
 tags: [web, auth]
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 related:
-  - web/03-auth/02-session
-  - web/02-http/03-header
-  - web/03-auth/01-cookie
+  - web/03-auth/01-session
+  - web/02-http/04-header
+  - web/02-http/05-cookie
+  - web/03-auth/04-oauth
 ---
 
 ## ポイント

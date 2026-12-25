@@ -3,14 +3,15 @@ title: Server / Client Components
 description: サーバーで描画するか、ブラウザで動かすか。
 tags: [nextjs]
 created: 2026-12-14
-updated: 2026-12-24
+updated: 2026-12-25
 related:
-  - web/05-rendering/04-compare
+  - web/05-rendering/02-csr-ssr-ssg
   - react/01-basics/07-render
   - react/02-hooks/01-use-state
   - react/01-basics/09-event
   - javascript/02-async/02-async-await
   - react/03-practice/01-fetch-data
+  - web/05-rendering/03-hydration
 ---
 
 ## ポイント

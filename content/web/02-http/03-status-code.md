@@ -3,10 +3,11 @@ title: ステータスコード
 description: レスポンスの結果を表す3桁の数字。
 tags: [web, http]
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 related:
-  - web/01-flow/04-request-response
+  - web/02-http/01-request-response
   - javascript/02-async/03-fetch
+  - web/03-auth/03-authorization
 ---
 
 ## ポイント

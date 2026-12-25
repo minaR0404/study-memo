@@ -3,10 +3,10 @@ title: DNS
 description: ドメイン名から、サーバーのIPアドレスを調べる仕組み。
 tags: [web]
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 related:
-  - web/01-flow/02-url
-  - web/01-flow/01-overview
+  - web/01-network/01-url
+  - web/01-network/02-ip-address
 ---
 
 ## ポイント
