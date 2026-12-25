@@ -1,5 +1,5 @@
 ---
 title: Web基礎
-description: HTML / CSS / ブラウザの仕組み。
+description: URLを開いてから表示されるまで。HTTP・認証・CORS・レンダリング方式。
 order: 1
 ---

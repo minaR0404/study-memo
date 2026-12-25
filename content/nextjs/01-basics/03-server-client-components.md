@@ -3,8 +3,9 @@ title: Server / Client Components
 description: サーバーで描画するか、ブラウザで動かすか。
 tags: [nextjs]
 created: 2026-12-14
-updated: 2026-12-17
+updated: 2026-12-24
 related:
+  - web/05-rendering/04-compare
   - react/01-basics/07-render
   - react/02-hooks/01-use-state
   - react/01-basics/09-event
