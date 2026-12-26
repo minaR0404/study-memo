@@ -5,8 +5,8 @@ tags: [typescript]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - typescript/01-writing-types/04-optional
-  - typescript/01-writing-types/03-union-type
+  - typescript/writing-types/optional
+  - typescript/writing-types/union-type
 ---
 
 ## ポイント

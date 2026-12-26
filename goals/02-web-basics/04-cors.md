@@ -9,11 +9,11 @@ check:
   - q: localhost:3000 と localhost:8080 は同じオリジン？
     a: 違う。ポートが違えば別オリジンになる。
 notes:
-  - web/04-security/01-origin
-  - web/04-security/02-cors
-  - web/01-network/01-url
-  - web/02-http/06-header
-  - web/04-security/04-csrf
+  - web/security/origin
+  - web/security/cors
+  - web/network/url
+  - web/http/header
+  - web/security/csrf
 ---
 
 ## 案件ではこう使う

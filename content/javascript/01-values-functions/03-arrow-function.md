@@ -5,9 +5,9 @@ tags: [javascript]
 created: 2026-12-16
 updated: 2026-12-26
 related:
-  - react/04-event-form/01-event
-  - javascript/01-values-functions/02-array-methods
-  - react/02-state-render/02-use-state
+  - react/event-form/event
+  - javascript/values-functions/array-methods
+  - react/state-render/use-state
 ---
 
 ## ポイント

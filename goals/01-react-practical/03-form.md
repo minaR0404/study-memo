@@ -9,14 +9,14 @@ check:
   - q: e.preventDefault() がないとどうなる？
     a: フォーム送信でページがリロードされ、入力内容が消える。
 notes:
-  - react/04-event-form/02-form
-  - react/02-state-render/01-state
-  - react/02-state-render/02-use-state
-  - react/04-event-form/01-event
-  - javascript/02-async/03-fetch
-  - javascript/01-values-functions/05-json
-  - javascript/02-async/02-async-await
-  - typescript/02-react-types/01-react-types
+  - react/event-form/form
+  - react/state-render/state
+  - react/state-render/use-state
+  - react/event-form/event
+  - javascript/async/fetch
+  - javascript/values-functions/json
+  - javascript/async/async-await
+  - typescript/react-types/react-types
 ---
 
 ## 案件ではこう使う

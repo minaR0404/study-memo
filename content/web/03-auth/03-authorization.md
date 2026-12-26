@@ -5,9 +5,9 @@ tags: [web, auth]
 created: 2026-12-25
 updated: 2026-12-26
 related:
-  - web/03-auth/01-session
-  - web/03-auth/02-token
-  - web/02-http/04-status-code
+  - web/auth/session
+  - web/auth/token
+  - web/http/status-code
 ---
 
 ## ポイント

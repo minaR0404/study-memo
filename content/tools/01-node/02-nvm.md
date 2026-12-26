@@ -6,7 +6,7 @@ tags: [node, ツール]
 created: 2026-12-26
 updated: 2026-12-26
 related:
-  - tools/01-node/01-nodejs
+  - tools/node/nodejs
 ---
 
 ## ポイント

@@ -6,7 +6,7 @@ tags: [javascript]
 created: 2026-12-16
 updated: 2026-12-26
 related:
-  - javascript/02-async/03-fetch
+  - javascript/async/fetch
 ---
 
 ## ポイント

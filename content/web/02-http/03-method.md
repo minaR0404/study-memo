@@ -5,9 +5,9 @@ tags: [web, http]
 created: 2026-12-24
 updated: 2026-12-26
 related:
-  - web/02-http/02-request-response
-  - javascript/02-async/03-fetch
-  - web/02-http/09-rest
+  - web/http/request-response
+  - javascript/async/fetch
+  - web/http/rest
 ---
 
 ## ポイント

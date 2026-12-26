@@ -5,10 +5,10 @@ tags: [web, http]
 created: 2026-12-26
 updated: 2026-12-26
 related:
-  - web/02-http/04-status-code
-  - web/02-http/07-cookie
-  - web/03-auth/02-token
-  - web/03-auth/03-authorization
+  - web/http/status-code
+  - web/http/cookie
+  - web/auth/token
+  - web/auth/authorization
 ---
 
 ## ポイント

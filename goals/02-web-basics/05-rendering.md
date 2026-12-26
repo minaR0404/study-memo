@@ -9,9 +9,9 @@ check:
   - q: Next.js で、ボタンなど動きのある部品はどう作る？
     a: その部品だけ Client Component にして、残りは Server Component のままにする。
 notes:
-  - web/05-rendering/04-csr-ssr-ssg
-  - nextjs/03-server-client/01-server-client-components
-  - web/05-rendering/05-hydration
+  - web/rendering/csr-ssr-ssg
+  - nextjs/server-client/server-client-components
+  - web/rendering/hydration
 ---
 
 ## 案件ではこう使う

@@ -6,10 +6,10 @@ tags: [web, http]
 created: 2026-12-26
 updated: 2026-12-26
 related:
-  - web/02-http/02-request-response
-  - web/02-http/07-cookie
-  - web/01-network/04-tcp
-  - web/01-network/07-https
+  - web/http/request-response
+  - web/http/cookie
+  - web/network/tcp
+  - web/network/https
 ---
 
 ## ポイント

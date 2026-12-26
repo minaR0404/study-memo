@@ -5,12 +5,12 @@ tags: [react]
 created: 2026-12-17
 updated: 2026-12-26
 related:
-  - web/05-rendering/03-browser-paint
-  - react/01-component-jsx/01-component
-  - react/01-component-jsx/02-jsx
-  - react/02-state-render/04-re-render
-  - react/05-effect-data/01-use-effect
-  - react/04-event-form/01-event
+  - web/rendering/browser-paint
+  - react/component-jsx/component
+  - react/component-jsx/jsx
+  - react/state-render/re-render
+  - react/effect-data/use-effect
+  - react/event-form/event
 ---
 
 ## ポイント

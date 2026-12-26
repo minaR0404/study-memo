@@ -5,8 +5,8 @@ tags: [nextjs]
 created: 2026-12-16
 updated: 2026-12-26
 related:
-  - nextjs/02-pages-urls/01-project-structure
-  - react/01-component-jsx/05-props
+  - nextjs/pages-urls/project-structure
+  - react/component-jsx/props
 ---
 
 ## ポイント

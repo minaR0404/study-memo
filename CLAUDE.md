@@ -34,11 +34,11 @@ content/react/            ← トピック（_index.md の order で並ぶ）
     01-component.md       ← ページ
 ```
 
-- フォルダ名・ファイル名は**半角英小文字とハイフン**（URLになる）。表示名は frontmatter の `title`
+- フォルダ名・ファイル名は**半角英小文字とハイフン**（先頭の番号を除いた部分がURLになる。例: `web/02-http/09-rest.md` → `/web/http/rest`）。同じフォルダの中で、番号を除いた名前を重複させない。表示名は frontmatter の `title`
 - 並び順はファイル名先頭の数字（`01-`）。トピックだけは `_index.md` の `order`
 - 章は**分野**で分ける（例: ネットワーク / HTTP / 認証）。基準は「新しい知識が増えたとき、置き場所に迷わないか」。「〜するまで」のような流れや場面は、章ではなくゴールで扱う
 - 章の名前に「基礎」「実践」のような難易度や、「その他」を使わない（中身がわからず、何でも入ってしまう）
-- 章の中は**学ぶ順**（前提になる概念が先。関連するページは隣に置く）。途中に入れるときは番号を振り直し、`related` / `notes` のパスも全部直す
+- 章の中は**学ぶ順**（前提になる概念が先。関連するページは隣に置く）。途中に入れるときは番号を振り直す。URL と `related` / `notes` は番号を含まないので直さなくてよい（名前や章を変えたときは直す）
 - 新しいフォルダには必ず `_index.md`（title と、1行の description）を置く。description はトップとトピックのページに表示される
 - トップレベルに `history` / `goals` / `search` / `api` という名前のフォルダは作らない（アプリのページと衝突する）
 
@@ -52,8 +52,8 @@ description: 一言で説明（1行。タイトルの下に表示される）
 tags: [react, hooks]
 created: YYYY-MM-DD   # 追加日。履歴ページに使う。変えない
 updated: YYYY-MM-DD
-related:              # 本文に出てくる語句のノート（content/ からのパス、.md なし）。下に「分からなければ」として並ぶ
-  - react/02-state-render/04-re-render
+related:              # 本文に出てくる語句のノート（content/ からのパス、番号と .md なし）。下に「分からなければ」として並ぶ
+  - react/state-render/re-render
 ---
 
 ## ポイント
@@ -96,8 +96,8 @@ scene: 案件でどんな場面で使うか（1文）
 check:                        # 説明できるか確認する問いと答え（3つまで）
   - q: 入力値はどこに保存されている？
     a: state。onChange で更新する。
-notes:                        # 関連ノート（content/ からのパス、.md なし）
-  - react/04-event-form/02-form
+notes:                        # 関連ノート（content/ からのパス、番号と .md なし）
+  - react/event-form/form
 ---
 
 ## 案件ではこう使う

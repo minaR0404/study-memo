@@ -5,9 +5,9 @@ tags: [nextjs]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - nextjs/02-pages-urls/01-project-structure
-  - javascript/02-async/02-async-await
-  - javascript/01-values-functions/04-destructuring
+  - nextjs/pages-urls/project-structure
+  - javascript/async/async-await
+  - javascript/values-functions/destructuring
 ---
 
 ## ポイント

@@ -5,15 +5,15 @@ tags: [react]
 created: 2026-12-17
 updated: 2026-12-26
 related:
-  - react/02-state-render/03-render
-  - react/01-component-jsx/04-parent-child
-  - react/02-state-render/02-use-state
-  - react/02-state-render/04-re-render
-  - react/01-component-jsx/05-props
-  - react/01-component-jsx/01-component
-  - react/04-event-form/01-event
-  - react/03-display/01-conditional
-  - react/01-component-jsx/03-fragment
+  - react/state-render/render
+  - react/component-jsx/parent-child
+  - react/state-render/use-state
+  - react/state-render/re-render
+  - react/component-jsx/props
+  - react/component-jsx/component
+  - react/event-form/event
+  - react/display/conditional
+  - react/component-jsx/fragment
 ---
 
 ## ポイント

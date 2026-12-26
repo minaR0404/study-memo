@@ -5,10 +5,10 @@ tags: [react]
 created: 2026-12-16
 updated: 2026-12-26
 related:
-  - react/02-state-render/03-render
-  - javascript/01-values-functions/03-arrow-function
-  - react/02-state-render/02-use-state
-  - react/04-event-form/02-form
+  - react/state-render/render
+  - javascript/values-functions/arrow-function
+  - react/state-render/use-state
+  - react/event-form/form
 ---
 
 ## ポイント

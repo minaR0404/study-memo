@@ -9,20 +9,20 @@ check:
   - q: state を更新すると何が起きる？
     a: コンポーネントが再レンダリングされ、画面が新しい値で描き直される。
 notes:
-  - react/01-component-jsx/01-component
-  - react/01-component-jsx/02-jsx
-  - react/01-component-jsx/05-props
-  - react/01-component-jsx/04-parent-child
-  - react/02-state-render/01-state
-  - react/02-state-render/02-use-state
-  - react/02-state-render/03-render
-  - react/02-state-render/04-re-render
-  - react/04-event-form/01-event
-  - react/03-display/02-list-key
-  - javascript/01-values-functions/02-array-methods
-  - javascript/01-values-functions/04-destructuring
-  - javascript/01-values-functions/03-arrow-function
-  - react/01-component-jsx/03-fragment
+  - react/component-jsx/component
+  - react/component-jsx/jsx
+  - react/component-jsx/props
+  - react/component-jsx/parent-child
+  - react/state-render/state
+  - react/state-render/use-state
+  - react/state-render/render
+  - react/state-render/re-render
+  - react/event-form/event
+  - react/display/list-key
+  - javascript/values-functions/array-methods
+  - javascript/values-functions/destructuring
+  - javascript/values-functions/arrow-function
+  - react/component-jsx/fragment
 ---
 
 ## 案件ではこう使う

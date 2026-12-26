@@ -5,9 +5,9 @@ tags: [npm, ツール]
 created: 2026-12-26
 updated: 2026-12-26
 related:
-  - tools/01-node/03-npm
-  - tools/01-node/05-npm-install-ci
-  - tools/01-node/06-npm-scripts
+  - tools/node/npm
+  - tools/node/npm-install-ci
+  - tools/node/npm-scripts
 ---
 
 ## ポイント

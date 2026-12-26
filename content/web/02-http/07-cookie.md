@@ -5,11 +5,11 @@ tags: [web, auth]
 created: 2026-12-24
 updated: 2026-12-26
 related:
-  - web/02-http/01-http
-  - web/02-http/06-header
-  - web/03-auth/01-session
-  - web/04-security/03-xss
-  - web/04-security/04-csrf
+  - web/http/http
+  - web/http/header
+  - web/auth/session
+  - web/security/xss
+  - web/security/csrf
 ---
 
 ## ポイント

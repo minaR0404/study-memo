@@ -9,10 +9,10 @@ check:
   - q: '"use client" はいつ付ける？'
     a: useState やクリック処理など、ブラウザで動く機能を使うコンポーネントだけ。
 notes:
-  - nextjs/02-pages-urls/01-project-structure
-  - nextjs/02-pages-urls/02-routing
-  - nextjs/02-pages-urls/03-layout
-  - nextjs/03-server-client/01-server-client-components
+  - nextjs/pages-urls/project-structure
+  - nextjs/pages-urls/routing
+  - nextjs/pages-urls/layout
+  - nextjs/server-client/server-client-components
 ---
 
 ## 案件ではこう使う

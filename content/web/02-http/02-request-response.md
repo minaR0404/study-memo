@@ -5,12 +5,12 @@ tags: [web, http]
 created: 2026-12-24
 updated: 2026-12-26
 related:
-  - web/02-http/01-http
-  - web/02-http/03-method
-  - web/02-http/04-status-code
-  - web/02-http/06-header
-  - javascript/02-async/03-fetch
-  - web/02-http/07-cookie
+  - web/http/http
+  - web/http/method
+  - web/http/status-code
+  - web/http/header
+  - javascript/async/fetch
+  - web/http/cookie
 ---
 
 ## ポイント

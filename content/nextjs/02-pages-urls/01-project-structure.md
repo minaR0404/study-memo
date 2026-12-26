@@ -5,8 +5,8 @@ tags: [nextjs]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - nextjs/02-pages-urls/02-routing
-  - nextjs/02-pages-urls/03-layout
+  - nextjs/pages-urls/routing
+  - nextjs/pages-urls/layout
 ---
 
 ## ポイント

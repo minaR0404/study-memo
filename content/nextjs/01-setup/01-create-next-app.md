@@ -5,8 +5,8 @@ tags: [nextjs, ツール]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - tools/01-node/03-npm
-  - nextjs/02-pages-urls/01-project-structure
+  - tools/node/npm
+  - nextjs/pages-urls/project-structure
 ---
 
 ## ポイント

@@ -5,11 +5,11 @@ tags: [typescript, react]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - react/01-component-jsx/05-props
-  - react/04-event-form/01-event
-  - react/04-event-form/02-form
-  - typescript/01-writing-types/05-function-type
-  - typescript/01-writing-types/06-generics
+  - react/component-jsx/props
+  - react/event-form/event
+  - react/event-form/form
+  - typescript/writing-types/function-type
+  - typescript/writing-types/generics
 ---
 
 ## ポイント

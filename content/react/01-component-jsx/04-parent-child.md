@@ -5,11 +5,11 @@ tags: [react]
 created: 2026-12-17
 updated: 2026-12-26
 related:
-  - react/02-state-render/03-render
-  - react/01-component-jsx/01-component
-  - react/01-component-jsx/05-props
-  - react/02-state-render/01-state
-  - react/02-state-render/04-re-render
+  - react/state-render/render
+  - react/component-jsx/component
+  - react/component-jsx/props
+  - react/state-render/state
+  - react/state-render/re-render
 ---
 
 ## ポイント

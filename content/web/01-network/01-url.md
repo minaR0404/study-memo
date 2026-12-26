@@ -6,9 +6,9 @@ tags: [web]
 created: 2026-12-24
 updated: 2026-12-26
 related:
-  - web/01-network/03-dns
-  - web/04-security/01-origin
-  - web/01-network/07-https
+  - web/network/dns
+  - web/security/origin
+  - web/network/https
 ---
 
 ## ポイント

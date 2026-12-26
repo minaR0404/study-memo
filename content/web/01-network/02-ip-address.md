@@ -6,8 +6,8 @@ tags: [web, network]
 created: 2026-12-25
 updated: 2026-12-26
 related:
-  - web/01-network/03-dns
-  - web/01-network/01-url
+  - web/network/dns
+  - web/network/url
 ---
 
 ## ポイント

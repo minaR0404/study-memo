@@ -5,10 +5,10 @@ tags: [web, http]
 created: 2026-12-24
 updated: 2026-12-26
 related:
-  - web/02-http/05-error-status
-  - web/02-http/02-request-response
-  - javascript/02-async/03-fetch
-  - web/03-auth/03-authorization
+  - web/http/error-status
+  - web/http/request-response
+  - javascript/async/fetch
+  - web/auth/authorization
 ---
 
 ## ポイント

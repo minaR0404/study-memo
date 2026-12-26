@@ -5,10 +5,10 @@ tags: [web, rendering]
 created: 2026-12-25
 updated: 2026-12-26
 related:
-  - web/05-rendering/04-csr-ssr-ssg
-  - nextjs/03-server-client/01-server-client-components
-  - react/04-event-form/01-event
-  - react/05-effect-data/01-use-effect
+  - web/rendering/csr-ssr-ssg
+  - nextjs/server-client/server-client-components
+  - react/event-form/event
+  - react/effect-data/use-effect
 ---
 
 ## ポイント
