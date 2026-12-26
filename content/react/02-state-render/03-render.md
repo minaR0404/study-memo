@@ -5,7 +5,7 @@ tags: [react]
 created: 2026-12-17
 updated: 2026-12-26
 related:
-  - web/05-rendering/01-browser-paint
+  - web/05-rendering/03-browser-paint
   - react/01-component-jsx/01-component
   - react/01-component-jsx/02-jsx
   - react/02-state-render/04-re-render
