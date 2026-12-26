@@ -9,13 +9,13 @@ check:
   - q: '"idle" | "loading" | "error" は何を表す？'
     a: この3つの文字列のどれか1つだけ入る、という型（ユニオン型）。
 notes:
-  - typescript/01-basics/01-type-annotation
-  - typescript/01-basics/02-type-and-interface
-  - typescript/01-basics/04-optional
-  - typescript/01-basics/03-union-type
-  - typescript/01-basics/05-function-type
-  - typescript/02-reading-types/01-generics
-  - typescript/02-reading-types/02-react-types
+  - typescript/01-writing-types/01-type-annotation
+  - typescript/01-writing-types/02-type-and-interface
+  - typescript/01-writing-types/04-optional
+  - typescript/01-writing-types/03-union-type
+  - typescript/01-writing-types/05-function-type
+  - typescript/01-writing-types/06-generics
+  - typescript/02-react-types/01-react-types
 ---
 
 ## 案件ではこう使う

@@ -3,11 +3,11 @@ title: CSR / SSR / SSG
 description: HTML をいつ、どこで作るかの違い。
 tags: [web, rendering]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/05-rendering/03-hydration
   - web/05-rendering/01-browser-paint
-  - nextjs/01-basics/03-server-client-components
+  - nextjs/03-server-client/01-server-client-components
 ---
 
 ## ポイント

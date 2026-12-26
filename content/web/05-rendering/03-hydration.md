@@ -3,12 +3,12 @@ title: ハイドレーション
 description: サーバーが作った HTML に、ブラウザで JS をつないで動くようにすること。
 tags: [web, rendering]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/05-rendering/02-csr-ssr-ssg
-  - nextjs/01-basics/03-server-client-components
-  - react/01-basics/09-event
-  - react/02-hooks/02-use-effect
+  - nextjs/03-server-client/01-server-client-components
+  - react/04-event-form/01-event
+  - react/05-effect-data/01-use-effect
 ---
 
 ## ポイント

@@ -3,11 +3,11 @@ title: XSS
 description: 悪意のある JS をページに埋め込まれ、見た人のブラウザで動いてしまう攻撃。
 tags: [web, security]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/02-http/05-cookie
   - web/04-security/04-csrf
-  - react/01-basics/02-jsx
+  - react/01-component-jsx/02-jsx
 ---
 
 ## ポイント
