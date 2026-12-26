@@ -19,7 +19,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const tree = getTree();
-  const goals = getGoals().map((g) => ({ slug: g.slug, title: g.title }));
+  const goals = getGoals().map((g) => ({
+    slug: ["goals", g.slug],
+    title: g.title,
+    isDir: true,
+    children: g.items.map((i) => ({
+      slug: ["goals", g.slug, i.slug],
+      title: i.title,
+      isDir: false,
+      children: [],
+    })),
+  }));
   return (
     <html lang="ja" className={`${body.variable} antialiased`}>
       <body className="min-h-dvh">

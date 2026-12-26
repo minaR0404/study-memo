@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
-import type { Node } from "@/lib/content";
 
 const hrefOf = (slug: string[]) => "/" + slug.join("/");
 
@@ -55,10 +54,9 @@ function useOpenState() {
 /** 現在地までの階層（セクションとフォルダ）を開く。閉じる操作はしない */
 function openAncestors(current: string) {
   const keys: string[] = [];
-  if (current.startsWith("/goals")) keys.push("section:goals");
-  else if (!["/", "/history", "/search"].includes(current)) {
-    keys.push("section:notes");
+  if (!["/", "/history", "/search"].includes(current)) {
     const parts = current.split("/").filter(Boolean);
+    keys.push(parts[0] === "goals" ? "section:goals" : "section:notes");
     for (let i = 1; i <= parts.length; i++)
       keys.push("/" + parts.slice(0, i).join("/"));
   }
@@ -68,7 +66,13 @@ function openAncestors(current: string) {
   writeOpen(next);
 }
 
-export type GoalSummary = { slug: string; title: string };
+/** サイドバーの1行。ノート（content の Node）とゴールを同じ形で扱う */
+export type NavNode = {
+  slug: string[];
+  title: string;
+  isDir: boolean;
+  children: NavNode[];
+};
 
 const icons = {
   search: (
@@ -235,8 +239,8 @@ export function Sidebar({
   goals,
   pathname,
 }: {
-  tree: Node[];
-  goals: GoalSummary[];
+  tree: NavNode[];
+  goals: NavNode[];
   pathname: string;
 }) {
   const current = decode(pathname);
@@ -255,17 +259,14 @@ export function Sidebar({
           open={state.open.has("section:goals")}
           onToggle={() => state.toggle("section:goals")}
         >
-          {goals.map((g) => {
-            const href = `/goals/${g.slug}`;
-            const active = current === href || current.startsWith(href + "/");
-            return (
-              <li key={g.slug}>
-                <Link href={href} className={row(active)}>
-                  <span className="truncate">{g.title}</span>
-                </Link>
-              </li>
-            );
-          })}
+          {goals.map((g) => (
+            <Item
+              key={g.slug.join("/")}
+              node={g}
+              current={current}
+              state={state}
+            />
+          ))}
         </Section>
 
         <Section
@@ -306,7 +307,7 @@ function Item({
   current,
   state,
 }: {
-  node: Node;
+  node: NavNode;
   current: string;
   state: ReturnType<typeof useOpenState>;
 }) {

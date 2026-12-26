@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { Node } from "@/lib/content";
-import { Sidebar, type GoalSummary } from "./Sidebar";
+import { Sidebar, type NavNode } from "./Sidebar";
 import { useSearchHotkey } from "./Search";
 import {
   setSidebarCollapsed,
@@ -35,8 +34,8 @@ export function Shell({
   goals,
   children,
 }: {
-  tree: Node[];
-  goals: GoalSummary[];
+  tree: NavNode[];
+  goals: NavNode[];
   children: React.ReactNode;
 }) {
   // メニューを開いたときのパスを覚えておき、遷移したら自動で閉じる
