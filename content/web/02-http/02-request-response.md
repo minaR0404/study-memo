@@ -8,9 +8,9 @@ related:
   - web/02-http/01-http
   - web/02-http/03-method
   - web/02-http/04-status-code
-  - web/02-http/05-header
+  - web/02-http/06-header
   - javascript/02-async/03-fetch
-  - web/02-http/06-cookie
+  - web/02-http/07-cookie
 ---
 
 ## ポイント
