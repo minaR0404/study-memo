@@ -3,13 +3,14 @@ title: リクエストとレスポンス
 description: ブラウザが「ください」と送り、サーバーが「どうぞ」と返す。HTTPの基本の形。
 tags: [web, http]
 created: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-26
 related:
-  - web/02-http/02-method
-  - web/02-http/03-status-code
-  - web/02-http/04-header
+  - web/02-http/01-http
+  - web/02-http/03-method
+  - web/02-http/04-status-code
+  - web/02-http/05-header
   - javascript/02-async/03-fetch
-  - web/02-http/05-cookie
+  - web/02-http/06-cookie
 ---
 
 ## ポイント

@@ -9,14 +9,15 @@ check:
   - q: Content-Type ヘッダーは何のため？
     a: ボディの種類（JSON など）を相手に伝えるため。
 notes:
-  - web/02-http/02-method
-  - web/02-http/03-status-code
-  - web/02-http/04-header
-  - web/02-http/01-request-response
+  - web/02-http/01-http
+  - web/02-http/03-method
+  - web/02-http/04-status-code
+  - web/02-http/05-header
+  - web/02-http/02-request-response
   - javascript/02-async/03-fetch
   - javascript/01-values-functions/05-json
-  - web/02-http/07-rest
-  - web/02-http/06-cache
+  - web/02-http/08-rest
+  - web/02-http/07-cache
 ---
 
 ## 案件ではこう使う

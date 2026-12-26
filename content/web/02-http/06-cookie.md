@@ -3,9 +3,10 @@ title: Cookie
 description: サーバーがブラウザに預ける小さなデータ。次から毎回自動で送られる。
 tags: [web, auth]
 created: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-26
 related:
-  - web/02-http/04-header
+  - web/02-http/01-http
+  - web/02-http/05-header
   - web/03-auth/01-session
   - web/04-security/03-xss
   - web/04-security/04-csrf

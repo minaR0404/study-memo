@@ -6,10 +6,11 @@ tags: [web, network]
 created: 2026-12-25
 updated: 2026-12-26
 related:
+  - web/02-http/01-http
   - web/01-network/02-ip-address
   - web/01-network/01-url
   - web/01-network/07-https
-  - web/02-http/01-request-response
+  - web/02-http/02-request-response
 ---
 
 ## ポイント

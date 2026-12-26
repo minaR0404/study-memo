@@ -3,9 +3,9 @@ title: ステータスコード
 description: レスポンスの結果を表す3桁の数字。
 tags: [web, http]
 created: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-26
 related:
-  - web/02-http/01-request-response
+  - web/02-http/02-request-response
   - javascript/02-async/03-fetch
   - web/03-auth/03-authorization
 ---

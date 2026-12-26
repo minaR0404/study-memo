@@ -3,11 +3,11 @@ title: キャッシュ
 description: 一度受け取ったデータを取っておき、次から使い回す仕組み。
 tags: [web, http]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 related:
-  - web/02-http/04-header
-  - web/02-http/03-status-code
-  - web/02-http/01-request-response
+  - web/02-http/05-header
+  - web/02-http/04-status-code
+  - web/02-http/02-request-response
 ---
 
 ## ポイント

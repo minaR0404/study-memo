@@ -6,9 +6,9 @@ tags: [web, http, api]
 created: 2026-12-25
 updated: 2026-12-26
 related:
-  - web/02-http/02-method
+  - web/02-http/03-method
   - web/01-network/01-url
-  - web/02-http/03-status-code
+  - web/02-http/04-status-code
   - javascript/02-async/03-fetch
 ---
 
