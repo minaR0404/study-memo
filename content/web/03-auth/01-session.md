@@ -5,7 +5,7 @@ tags: [web, auth]
 created: 2026-12-24
 updated: 2026-12-26
 related:
-  - web/02-http/06-cookie
+  - web/02-http/07-cookie
   - web/03-auth/02-token
 ---
 

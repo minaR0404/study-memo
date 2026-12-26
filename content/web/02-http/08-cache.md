@@ -5,7 +5,7 @@ tags: [web, http]
 created: 2026-12-25
 updated: 2026-12-26
 related:
-  - web/02-http/05-header
+  - web/02-http/06-header
   - web/02-http/04-status-code
   - web/02-http/02-request-response
 ---

@@ -7,7 +7,7 @@ updated: 2026-12-26
 related:
   - web/02-http/02-request-response
   - javascript/02-async/03-fetch
-  - web/02-http/08-rest
+  - web/02-http/09-rest
 ---
 
 ## ポイント

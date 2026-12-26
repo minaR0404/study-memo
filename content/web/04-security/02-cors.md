@@ -7,7 +7,7 @@ created: 2026-12-24
 updated: 2026-12-26
 related:
   - web/04-security/01-origin
-  - web/02-http/05-header
+  - web/02-http/06-header
   - web/02-http/03-method
   - javascript/02-async/03-fetch
   - web/04-security/04-csrf
