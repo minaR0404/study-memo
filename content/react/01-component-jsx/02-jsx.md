@@ -1,5 +1,6 @@
 ---
 title: JSX
+fullName: JavaScript XML
 description: JSの中にHTMLっぽくUIを書ける構文。
 tags: [react]
 created: 2026-12-14

@@ -1,5 +1,6 @@
 ---
 title: HTTPS
+fullName: Hypertext Transfer Protocol Secure
 description: HTTP の通信を暗号化して、のぞき見や書き換えを防ぐ仕組み。
 tags: [web, network, security]
 created: 2026-12-25

@@ -1,9 +1,10 @@
 ---
 title: CSRF
+fullName: Cross-Site Request Forgery
 description: ログイン中の人に、別サイトから勝手にリクエストを送らせる攻撃。
 tags: [web, security]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/02-http/05-cookie
   - web/04-security/02-cors

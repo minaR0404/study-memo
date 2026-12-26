@@ -1,5 +1,6 @@
 ---
 title: CSR / SSR / SSG
+fullName: Client-Side Rendering / Server-Side Rendering / Static Site Generation
 description: HTML をいつ、どこで作るかの違い。
 tags: [web, rendering]
 created: 2026-12-25

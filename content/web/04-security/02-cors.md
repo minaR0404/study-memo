@@ -1,9 +1,10 @@
 ---
 title: CORS
+fullName: Cross-Origin Resource Sharing
 description: 別オリジンの API を呼んでいいか、サーバーが許可する仕組み。エラーの正体はブラウザのブロック。
 tags: [web, security]
 created: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/04-security/01-origin
   - web/02-http/04-header

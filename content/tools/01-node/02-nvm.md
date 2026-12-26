@@ -1,5 +1,6 @@
 ---
 title: nvm
+fullName: Node Version Manager
 description: Node.jsのバージョンを入れて、切り替える道具。
 tags: [node, ツール]
 created: 2026-12-26

@@ -25,6 +25,8 @@ export type Heading = { depth: 2 | 3; text: string; id: string };
 export type Doc = {
   node: Node;
   body: string;
+  /** 略語の正式名称（frontmatter の fullName）。タイトルの横に小さく出す */
+  fullName?: string;
   updated?: string;
   tags: string[];
   headings: Heading[];
@@ -164,6 +166,7 @@ export function getDoc(tree: Node[], slug: string[]): Doc | null {
   return {
     node,
     body: content,
+    fullName: data.fullName,
     updated: toDate(data.updated),
     tags: Array.isArray(data.tags) ? data.tags : [],
     headings: extractHeadings(content),
@@ -217,7 +220,7 @@ export function getSearchIndex(): SearchEntry[] {
       trail,
       kind: node.isDir ? "folder" : "page",
       created: node.created,
-      text: [node.description ?? "", ...(doc?.tags ?? []), toPlain(doc?.body ?? "")].join(" "),
+      text: [doc?.fullName ?? "", node.description ?? "", ...(doc?.tags ?? []), toPlain(doc?.body ?? "")].join(" "),
     };
   });
 }

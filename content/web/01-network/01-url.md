@@ -1,5 +1,6 @@
 ---
 title: URL
+fullName: Uniform Resource Locator
 description: どのサーバーの、どのデータが欲しいかを表す住所。
 tags: [web]
 created: 2026-12-24

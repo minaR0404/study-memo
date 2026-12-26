@@ -1,9 +1,10 @@
 ---
 title: REST
+fullName: Representational State Transfer
 description: URL を「もの」、メソッドを「操作」として API を設計する考え方。
 tags: [web, http, api]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/02-http/02-method
   - web/01-network/01-url
