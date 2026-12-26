@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 
 const hrefOf = (slug: string[]) => "/" + slug.join("/");
 
@@ -64,6 +64,18 @@ function openAncestors(current: string) {
   if (keys.every((k) => next.has(k))) return;
   keys.forEach((k) => next.add(k));
   writeOpen(next);
+}
+
+/** 現在のページの行が隠れていたら、サイドバーの中央までスクロールする */
+function revealCurrent(nav: HTMLElement | null) {
+  const scroller = nav?.parentElement;
+  const link = nav?.querySelector('[aria-current="page"]');
+  if (!scroller || !link) return;
+  const box = scroller.getBoundingClientRect();
+  const row = link.getBoundingClientRect();
+  if (row.top >= box.top && row.bottom <= box.bottom) return;
+  scroller.scrollTop +=
+    row.top + row.height / 2 - (box.top + box.height / 2);
 }
 
 /** サイドバーの1行。ノート（content の Node）とゴールを同じ形で扱う */
@@ -246,12 +258,19 @@ export function Sidebar({
   const current = decode(pathname);
   const state = useOpenState();
 
-  // ページを移動したら、現在地までの階層を開く
-  useEffect(() => openAncestors(current), [current]);
+  const navRef = useRef<HTMLElement>(null);
+
+  // ページを移動したら、現在地までの階層を開き、見える位置までスクロールする
+  useEffect(() => {
+    openAncestors(current);
+    // 開いた階層が描画されるのを待つ
+    const id = requestAnimationFrame(() => revealCurrent(navRef.current));
+    return () => cancelAnimationFrame(id);
+  }, [current]);
   const onHistory = current === "/history";
 
   return (
-    <nav className="text-sm">
+    <nav ref={navRef} className="text-sm">
       <ul className="space-y-0.5">
         <Section
           icon={icons.goal}
@@ -318,7 +337,11 @@ function Item({
   if (!node.isDir) {
     return (
       <li>
-        <Link href={href} className={row(isActive)}>
+        <Link
+          href={href}
+          aria-current={isActive ? "page" : undefined}
+          className={row(isActive)}
+        >
           <span className="truncate">{node.title}</span>
         </Link>
       </li>
@@ -336,7 +359,11 @@ function Item({
         >
           <Chevron open={open} />
         </button>
-        <Link href={href} className="flex-1 truncate py-1.5">
+        <Link
+          href={href}
+          aria-current={isActive ? "page" : undefined}
+          className="flex-1 truncate py-1.5"
+        >
           {node.title}
         </Link>
       </div>
