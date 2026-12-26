@@ -16,7 +16,8 @@ notes:
   - web/01-network/05-tls
   - web/01-network/06-certificate
   - web/01-network/07-https
-  - web/02-http/01-request-response
+  - web/02-http/01-http
+  - web/02-http/02-request-response
   - web/05-rendering/01-dom
   - web/05-rendering/02-css
   - web/05-rendering/03-browser-paint

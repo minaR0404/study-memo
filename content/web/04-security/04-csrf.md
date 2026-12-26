@@ -6,9 +6,9 @@ tags: [web, security]
 created: 2026-12-25
 updated: 2026-12-26
 related:
-  - web/02-http/05-cookie
+  - web/02-http/06-cookie
   - web/04-security/02-cors
-  - web/02-http/02-method
+  - web/02-http/03-method
 ---
 
 ## ポイント

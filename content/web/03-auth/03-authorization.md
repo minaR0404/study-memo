@@ -3,11 +3,11 @@ title: 認可
 description: その人に、その操作をしていい権限があるかを確認すること。
 tags: [web, auth]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/03-auth/01-session
   - web/03-auth/02-token
-  - web/02-http/03-status-code
+  - web/02-http/04-status-code
 ---
 
 ## ポイント

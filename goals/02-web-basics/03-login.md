@@ -9,10 +9,10 @@ check:
   - q: セッションとトークン（JWT）の違いは？
     a: セッションは情報をサーバーに保存する。JWT はトークン自体に情報が入っている。
 notes:
-  - web/02-http/05-cookie
+  - web/02-http/06-cookie
   - web/03-auth/01-session
   - web/03-auth/02-token
-  - web/02-http/04-header
+  - web/02-http/05-header
   - web/03-auth/03-authorization
   - web/03-auth/04-oauth
 ---

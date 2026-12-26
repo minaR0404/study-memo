@@ -6,10 +6,11 @@ tags: [web, network, security]
 created: 2026-12-25
 updated: 2026-12-26
 related:
+  - web/02-http/01-http
   - web/01-network/05-tls
   - web/01-network/06-certificate
   - web/01-network/04-tcp
-  - web/02-http/01-request-response
+  - web/02-http/02-request-response
   - web/01-network/01-url
 ---
 
