@@ -5,11 +5,11 @@ tags: [web, http]
 created: 2026-12-24
 updated: 2026-12-26
 related:
-  - web/02-http/02-request-response
-  - javascript/02-async/03-fetch
-  - javascript/01-values-functions/05-json
-  - web/02-http/07-cookie
-  - web/03-auth/02-token
+  - web/http/request-response
+  - javascript/async/fetch
+  - javascript/values-functions/json
+  - web/http/cookie
+  - web/auth/token
 ---
 
 ## ポイント

@@ -6,9 +6,9 @@ tags: [react]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - react/01-component-jsx/01-component
-  - react/03-display/01-conditional
-  - react/04-event-form/01-event
+  - react/component-jsx/component
+  - react/display/conditional
+  - react/event-form/event
 ---
 
 ## ポイント

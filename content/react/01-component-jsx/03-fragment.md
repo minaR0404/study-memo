@@ -5,8 +5,8 @@ tags: [react]
 created: 2026-12-16
 updated: 2026-12-26
 related:
-  - react/01-component-jsx/01-component
-  - react/03-display/02-list-key
+  - react/component-jsx/component
+  - react/display/list-key
 ---
 
 ## ポイント

@@ -5,8 +5,8 @@ tags: [typescript]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - react/02-state-render/02-use-state
-  - javascript/01-values-functions/02-array-methods
+  - react/state-render/use-state
+  - javascript/values-functions/array-methods
 ---
 
 ## ポイント

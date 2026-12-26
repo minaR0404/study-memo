@@ -5,10 +5,10 @@ tags: [react]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - react/01-component-jsx/04-parent-child
-  - react/01-component-jsx/02-jsx
-  - react/01-component-jsx/03-fragment
-  - react/01-component-jsx/05-props
+  - react/component-jsx/parent-child
+  - react/component-jsx/jsx
+  - react/component-jsx/fragment
+  - react/component-jsx/props
 ---
 
 ## ポイント

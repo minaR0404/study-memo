@@ -5,8 +5,8 @@ tags: [web, auth]
 created: 2026-12-25
 updated: 2026-12-25
 related:
-  - web/03-auth/02-token
-  - web/03-auth/03-authorization
+  - web/auth/token
+  - web/auth/authorization
 ---
 
 ## ポイント

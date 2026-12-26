@@ -5,12 +5,12 @@ tags: [react, hooks]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - react/02-state-render/03-render
-  - react/02-state-render/01-state
-  - react/02-state-render/04-re-render
-  - javascript/01-values-functions/04-destructuring
-  - react/04-event-form/01-event
-  - javascript/01-values-functions/03-arrow-function
+  - react/state-render/render
+  - react/state-render/state
+  - react/state-render/re-render
+  - javascript/values-functions/destructuring
+  - react/event-form/event
+  - javascript/values-functions/arrow-function
 ---
 
 ## ポイント

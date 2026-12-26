@@ -5,9 +5,9 @@ tags: [typescript]
 created: 2026-12-16
 updated: 2026-12-26
 related:
-  - typescript/01-writing-types/01-type-annotation
-  - react/01-component-jsx/05-props
-  - react/04-event-form/01-event
+  - typescript/writing-types/type-annotation
+  - react/component-jsx/props
+  - react/event-form/event
 ---
 
 ## ポイント

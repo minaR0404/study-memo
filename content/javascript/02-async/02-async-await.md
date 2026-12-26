@@ -5,8 +5,8 @@ tags: [javascript, 非同期]
 created: 2026-12-14
 updated: 2026-12-16
 related:
-  - javascript/02-async/01-promise
-  - javascript/02-async/03-fetch
+  - javascript/async/promise
+  - javascript/async/fetch
 ---
 
 ## ポイント

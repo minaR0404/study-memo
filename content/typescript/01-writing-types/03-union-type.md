@@ -5,7 +5,7 @@ tags: [typescript]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - typescript/01-writing-types/02-type-and-interface
+  - typescript/writing-types/type-and-interface
 ---
 
 ## ポイント

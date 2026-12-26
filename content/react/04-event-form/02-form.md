@@ -5,9 +5,9 @@ tags: [react, form]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - react/02-state-render/02-use-state
-  - react/04-event-form/01-event
-  - typescript/02-react-types/01-react-types
+  - react/state-render/use-state
+  - react/event-form/event
+  - typescript/react-types/react-types
 ---
 
 ## ポイント

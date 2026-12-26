@@ -5,8 +5,8 @@ tags: [npm, ツール]
 created: 2026-12-26
 updated: 2026-12-26
 related:
-  - tools/01-node/04-package-json
-  - tools/01-node/03-npm
+  - tools/node/package-json
+  - tools/node/npm
 ---
 
 ## ポイント

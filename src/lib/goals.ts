@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { getTree, toNoteLinks, type NoteLink } from "./content";
+import { getTree, toNoteLinks, toSlug, warnDuplicateSlugs, type Node, type NoteLink } from "./content";
 
 /**
  * goals/
@@ -16,6 +16,7 @@ export type GoalNoteLink = NoteLink;
 export type CheckQuestion = { q: string; a?: string };
 
 export type GoalItem = {
+  /** URL用の名前（並び順の番号は含めない） */
   slug: string;
   href: string;
   title: string;
@@ -48,38 +49,44 @@ export function readMd(file: string) {
   return matter(fs.readFileSync(file, "utf8"), {});
 }
 
-export function goalDir(slug: string) {
-  return path.join(GOALS_DIR, slug);
-}
-
-export function itemFile(goal: string, item: string) {
-  return path.join(GOALS_DIR, goal, `${item}.md`);
-}
-
-export function listGoalSlugs(): string[] {
+/** ゴールのフォルダ名（番号つき・並び順） */
+function goalDirs(): string[] {
   if (!fs.existsSync(GOALS_DIR)) return [];
-  return fs
+  const dirs = fs
     .readdirSync(GOALS_DIR)
     .filter((d) => SLUG_RE.test(d) && fs.existsSync(path.join(GOALS_DIR, d, INDEX)))
     .sort();
+  warnDuplicateSlugs(GOALS_DIR, dirs.map(toSlug));
+  return dirs;
+}
+
+/** 項目のファイル名（番号つき・並び順） */
+function itemFiles(dir: string): string[] {
+  const files = fs
+    .readdirSync(path.join(GOALS_DIR, dir))
+    .filter((f) => f.endsWith(".md") && f !== INDEX && SLUG_RE.test(f.replace(/\.md$/, "")))
+    .sort();
+  warnDuplicateSlugs(path.join(GOALS_DIR, dir), files.map(toSlug));
+  return files;
+}
+
+export function listGoalSlugs(): string[] {
+  return goalDirs().map(toSlug);
 }
 
 export function listItemSlugs(goal: string): string[] {
-  return fs
-    .readdirSync(goalDir(goal))
-    .filter((f) => f.endsWith(".md") && f !== INDEX)
-    .map((f) => f.replace(/\.md$/, ""))
-    .filter((s) => SLUG_RE.test(s))
-    .sort();
+  const dir = goalDirs().find((d) => toSlug(d) === goal);
+  return dir ? itemFiles(dir).map(toSlug) : [];
 }
 
-function readItem(goal: string, item: string, tree = getTree()): GoalItem {
-  const { data, content } = readMd(itemFile(goal, item));
+function readItem(dir: string, file: string, tree: Node[]): GoalItem {
+  const { data, content } = readMd(path.join(GOALS_DIR, dir, file));
+  const slug = toSlug(file);
   const check = (data.check ?? []) as (CheckQuestion | string)[];
   return {
-    slug: item,
-    href: `/goals/${goal}/${item}`,
-    title: data.title ?? item,
+    slug,
+    href: `/goals/${toSlug(dir)}/${slug}`,
+    title: data.title ?? slug,
     scene: data.scene,
     check: check.map((c) => (typeof c === "string" ? { q: c } : c)),
     notes: toNoteLinks(tree, data.notes),
@@ -88,8 +95,9 @@ function readItem(goal: string, item: string, tree = getTree()): GoalItem {
 }
 
 export function getGoal(slug: string): Goal | null {
-  if (!listGoalSlugs().includes(slug)) return null;
-  const { data, content } = readMd(path.join(goalDir(slug), INDEX));
+  const dir = goalDirs().find((d) => toSlug(d) === slug);
+  if (!dir) return null;
+  const { data, content } = readMd(path.join(GOALS_DIR, dir, INDEX));
   const tree = getTree();
   return {
     slug,
@@ -97,7 +105,7 @@ export function getGoal(slug: string): Goal | null {
     description: data.description,
     created: toDate(data.created),
     body: content,
-    items: listItemSlugs(slug).map((i) => readItem(slug, i, tree)),
+    items: itemFiles(dir).map((f) => readItem(dir, f, tree)),
   };
 }
 

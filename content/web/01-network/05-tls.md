@@ -6,10 +6,10 @@ tags: [web, network, security]
 created: 2026-12-26
 updated: 2026-12-26
 related:
-  - web/02-http/01-http
-  - web/01-network/04-tcp
-  - web/01-network/06-certificate
-  - web/01-network/07-https
+  - web/http/http
+  - web/network/tcp
+  - web/network/certificate
+  - web/network/https
 ---
 
 ## ポイント

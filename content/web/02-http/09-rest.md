@@ -6,10 +6,10 @@ tags: [web, http, api]
 created: 2026-12-25
 updated: 2026-12-26
 related:
-  - web/02-http/03-method
-  - web/01-network/01-url
-  - web/02-http/04-status-code
-  - javascript/02-async/03-fetch
+  - web/http/method
+  - web/network/url
+  - web/http/status-code
+  - javascript/async/fetch
 ---
 
 ## ポイント

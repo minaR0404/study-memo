@@ -5,9 +5,9 @@ tags: [web, network, security]
 created: 2026-12-26
 updated: 2026-12-26
 related:
-  - web/01-network/05-tls
-  - web/01-network/07-https
-  - web/01-network/03-dns
+  - web/network/tls
+  - web/network/https
+  - web/network/dns
 ---
 
 ## ポイント

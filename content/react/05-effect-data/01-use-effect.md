@@ -5,9 +5,9 @@ tags: [react, hooks]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - react/02-state-render/03-render
-  - react/02-state-render/02-use-state
-  - react/05-effect-data/02-fetch-data
+  - react/state-render/render
+  - react/state-render/use-state
+  - react/effect-data/fetch-data
 ---
 
 ## ポイント

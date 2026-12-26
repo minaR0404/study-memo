@@ -5,9 +5,9 @@ tags: [javascript]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - javascript/01-values-functions/03-arrow-function
-  - react/03-display/02-list-key
-  - react/01-component-jsx/02-jsx
+  - javascript/values-functions/arrow-function
+  - react/display/list-key
+  - react/component-jsx/jsx
 ---
 
 ## ポイント

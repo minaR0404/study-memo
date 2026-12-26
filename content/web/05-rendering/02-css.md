@@ -6,9 +6,9 @@ tags: [web, browser, css]
 created: 2026-12-26
 updated: 2026-12-26
 related:
-  - web/05-rendering/01-dom
-  - web/05-rendering/03-browser-paint
-  - react/01-component-jsx/02-jsx
+  - web/rendering/dom
+  - web/rendering/browser-paint
+  - react/component-jsx/jsx
 ---
 
 ## ポイント

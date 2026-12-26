@@ -5,12 +5,12 @@ tags: [react]
 created: 2026-12-16
 updated: 2026-12-26
 related:
-  - react/02-state-render/03-render
-  - react/01-component-jsx/04-parent-child
-  - react/02-state-render/01-state
-  - react/02-state-render/02-use-state
-  - react/01-component-jsx/05-props
-  - react/04-event-form/01-event
+  - react/state-render/render
+  - react/component-jsx/parent-child
+  - react/state-render/state
+  - react/state-render/use-state
+  - react/component-jsx/props
+  - react/event-form/event
 ---
 
 ## ポイント

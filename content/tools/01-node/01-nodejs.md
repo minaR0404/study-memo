@@ -5,8 +5,8 @@ tags: [node, ツール]
 created: 2026-12-26
 updated: 2026-12-26
 related:
-  - tools/01-node/02-nvm
-  - tools/01-node/03-npm
+  - tools/node/nvm
+  - tools/node/npm
 ---
 
 ## ポイント

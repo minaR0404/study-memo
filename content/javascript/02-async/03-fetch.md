@@ -5,12 +5,12 @@ tags: [javascript, 非同期]
 created: 2026-12-16
 updated: 2026-12-26
 related:
-  - web/02-http/03-method
-  - web/02-http/06-header
-  - web/02-http/04-status-code
-  - javascript/02-async/02-async-await
-  - javascript/02-async/01-promise
-  - javascript/01-values-functions/05-json
+  - web/http/method
+  - web/http/header
+  - web/http/status-code
+  - javascript/async/async-await
+  - javascript/async/promise
+  - javascript/values-functions/json
 ---
 
 ## ポイント

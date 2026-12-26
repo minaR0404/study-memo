@@ -9,18 +9,18 @@ check:
   - q: HTML を受け取った後、ブラウザは何をする？
     a: HTML から DOM を作り、CSS を当てて画面に描画する。
 notes:
-  - web/01-network/01-url
-  - web/01-network/02-ip-address
-  - web/01-network/03-dns
-  - web/01-network/04-tcp
-  - web/01-network/05-tls
-  - web/01-network/06-certificate
-  - web/01-network/07-https
-  - web/02-http/01-http
-  - web/02-http/02-request-response
-  - web/05-rendering/01-dom
-  - web/05-rendering/02-css
-  - web/05-rendering/03-browser-paint
+  - web/network/url
+  - web/network/ip-address
+  - web/network/dns
+  - web/network/tcp
+  - web/network/tls
+  - web/network/certificate
+  - web/network/https
+  - web/http/http
+  - web/http/request-response
+  - web/rendering/dom
+  - web/rendering/css
+  - web/rendering/browser-paint
 ---
 
 ## 流れ

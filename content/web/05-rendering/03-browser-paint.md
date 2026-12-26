@@ -5,10 +5,10 @@ tags: [web, browser]
 created: 2026-12-24
 updated: 2026-12-26
 related:
-  - web/05-rendering/01-dom
-  - web/05-rendering/02-css
-  - web/02-http/02-request-response
-  - react/02-state-render/03-render
+  - web/rendering/dom
+  - web/rendering/css
+  - web/http/request-response
+  - react/state-render/render
 ---
 
 ## ポイント

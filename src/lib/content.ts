@@ -7,8 +7,10 @@ const CONTENT_DIR = path.join(process.cwd(), "content");
 const INDEX_FILE = "_index.md";
 
 export type Node = {
-  /** URL用のパス配列 (例: ["react", "01-basics", "01-use-state"]) */
+  /** URL用のパス配列。並び順の番号は含めない (例: ["react", "state-render", "use-state"]) */
   slug: string[];
+  /** 本文のファイル (content/ からの相対パス) */
+  file: string;
   title: string;
   description?: string;
   /** 並び順 (ファイル名先頭の数字) */
@@ -37,6 +39,17 @@ export type Doc = {
 function parseOrder(name: string): number {
   const m = name.match(/^(\d+)[-_]/);
   return m ? Number(m[1]) : 9999;
+}
+
+/** "01-use-state.md" -> "use-state"。番号は並び順だけに使い、URL には入れない */
+export function toSlug(name: string): string {
+  return name.replace(/\.md$/, "").replace(/^\d+[-_]/, "");
+}
+
+/** 番号を外すと同じ名前になるファイルは、片方が開けなくなるので知らせる */
+export function warnDuplicateSlugs(dir: string, slugs: string[]) {
+  const dup = slugs.filter((s, i) => slugs.indexOf(s) !== i);
+  if (dup.length > 0) console.error(`[content] 番号を除いた名前が重複: ${dir} (${dup.join(", ")})`);
 }
 
 /** "01-use-state" -> "use state" (title未指定時のフォールバック) */
@@ -70,11 +83,13 @@ function buildNode(absPath: string, slug: string[]): Node | null {
     const children = fs
       .readdirSync(absPath)
       .filter((f) => f !== INDEX_FILE && !f.startsWith("."))
-      .map((f) => buildNode(path.join(absPath, f), [...slug, f.replace(/\.md$/, "")]))
+      .map((f) => buildNode(path.join(absPath, f), [...slug, toSlug(f)]))
       .filter((n): n is Node => n !== null)
       .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "ja"));
+    warnDuplicateSlugs(absPath, children.map((c) => c.slug[c.slug.length - 1]));
     return {
       slug,
+      file: path.relative(CONTENT_DIR, indexPath),
       title: fm.title ?? fallbackTitle(name),
       description: fm.description,
       order: fm.order ?? parseOrder(name),
@@ -87,6 +102,7 @@ function buildNode(absPath: string, slug: string[]): Node | null {
   const { data } = readFrontmatter(absPath);
   return {
     slug,
+    file: path.relative(CONTENT_DIR, absPath),
     title: data.title ?? fallbackTitle(name),
     description: data.description,
     order: data.order ?? parseOrder(name),
@@ -156,9 +172,7 @@ function extractHeadings(body: string): Heading[] {
 export function getDoc(tree: Node[], slug: string[]): Doc | null {
   const node = findNode(tree, slug);
   if (!node) return null;
-  const file = node.isDir
-    ? path.join(CONTENT_DIR, ...slug, INDEX_FILE)
-    : path.join(CONTENT_DIR, ...slug) + ".md";
+  const file = path.join(CONTENT_DIR, node.file);
   if (!fs.existsSync(file)) {
     return { node, body: "", tags: [], headings: [], related: [] };
   }
@@ -176,7 +190,7 @@ export function getDoc(tree: Node[], slug: string[]): Doc | null {
 
 export type NoteLink = { href: string; title: string; exists: boolean };
 
-/** content/ からのパス（.md なし）の配列を、リンク情報に変換する */
+/** content/ からのパス（番号と .md なし）の配列を、リンク情報に変換する */
 export function toNoteLinks(tree: Node[], paths: unknown): NoteLink[] {
   if (!Array.isArray(paths)) return [];
   return paths.map((p: string) => {

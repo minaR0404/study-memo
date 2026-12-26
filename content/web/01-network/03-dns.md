@@ -6,8 +6,8 @@ tags: [web]
 created: 2026-12-24
 updated: 2026-12-26
 related:
-  - web/01-network/01-url
-  - web/01-network/02-ip-address
+  - web/network/url
+  - web/network/ip-address
 ---
 
 ## ポイント

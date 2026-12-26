@@ -5,14 +5,14 @@ tags: [react, api]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - react/05-effect-data/01-use-effect
-  - react/02-state-render/02-use-state
-  - javascript/02-async/03-fetch
-  - javascript/02-async/01-promise
-  - react/03-display/01-conditional
-  - react/03-display/02-list-key
-  - typescript/01-writing-types/06-generics
-  - nextjs/03-server-client/01-server-client-components
+  - react/effect-data/use-effect
+  - react/state-render/use-state
+  - javascript/async/fetch
+  - javascript/async/promise
+  - react/display/conditional
+  - react/display/list-key
+  - typescript/writing-types/generics
+  - nextjs/server-client/server-client-components
 ---
 
 ## ポイント

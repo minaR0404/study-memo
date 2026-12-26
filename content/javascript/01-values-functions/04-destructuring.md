@@ -5,8 +5,8 @@ tags: [javascript]
 created: 2026-12-16
 updated: 2026-12-26
 related:
-  - react/01-component-jsx/05-props
-  - react/02-state-render/02-use-state
+  - react/component-jsx/props
+  - react/state-render/use-state
 ---
 
 ## ポイント

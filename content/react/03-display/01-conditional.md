@@ -5,8 +5,8 @@ tags: [react]
 created: 2026-12-16
 updated: 2026-12-26
 related:
-  - react/01-component-jsx/02-jsx
-  - react/05-effect-data/02-fetch-data
+  - react/component-jsx/jsx
+  - react/effect-data/fetch-data
 ---
 
 ## ポイント

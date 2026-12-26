@@ -5,9 +5,9 @@ tags: [react]
 created: 2026-12-16
 updated: 2026-12-26
 related:
-  - javascript/01-values-functions/02-array-methods
-  - javascript/01-values-functions/03-arrow-function
-  - react/01-component-jsx/02-jsx
+  - javascript/values-functions/array-methods
+  - javascript/values-functions/arrow-function
+  - react/component-jsx/jsx
 ---
 
 ## ポイント

@@ -5,11 +5,11 @@ tags: [react]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - react/01-component-jsx/04-parent-child
-  - react/02-state-render/01-state
-  - react/01-component-jsx/01-component
-  - javascript/01-values-functions/04-destructuring
-  - typescript/01-writing-types/01-type-annotation
+  - react/component-jsx/parent-child
+  - react/state-render/state
+  - react/component-jsx/component
+  - javascript/values-functions/destructuring
+  - typescript/writing-types/type-annotation
 ---
 
 ## ポイント
