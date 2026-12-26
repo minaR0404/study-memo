@@ -49,7 +49,14 @@ export default async function Page(props: PageProps<"/[...slug]">) {
           ))}
         </nav>
 
-        <h1 className="text-2xl font-bold tracking-tight lg:text-[2rem]">{node.title}</h1>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h1 className="text-2xl font-bold tracking-tight lg:text-[2rem]">{node.title}</h1>
+          {doc.fullName && (
+            <span lang="en" className="text-sm text-muted">
+              {doc.fullName}
+            </span>
+          )}
+        </div>
         {node.description && <p className="mt-2 text-fg-2">{node.description}</p>}
 
         {node.isDir ? (

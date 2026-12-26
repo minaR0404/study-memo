@@ -1,5 +1,6 @@
 ---
 title: TCP
+fullName: Transmission Control Protocol
 description: データを、抜けなく順番どおりに届けるための通信の決まり。
 tags: [web, network]
 created: 2026-12-25

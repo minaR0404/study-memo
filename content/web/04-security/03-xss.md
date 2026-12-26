@@ -1,5 +1,6 @@
 ---
 title: XSS
+fullName: Cross-Site Scripting
 description: 悪意のある JS をページに埋め込まれ、見た人のブラウザで動いてしまう攻撃。
 tags: [web, security]
 created: 2026-12-25

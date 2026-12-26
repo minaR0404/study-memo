@@ -1,5 +1,6 @@
 ---
 title: TLS
+fullName: Transport Layer Security
 description: 通信を暗号化するための決まり。HTTPS の「S」の正体。
 tags: [web, network, security]
 created: 2026-12-26

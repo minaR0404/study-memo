@@ -47,6 +47,7 @@ content/react/            ← トピック（_index.md の order で並ぶ）
 ```markdown
 ---
 title: useState
+fullName: Transport Layer Security   # 略語のページだけ。正式名称（タイトルの横に小さく表示）。それ以外は書かない
 description: 一言で説明（1行。タイトルの下に表示される）
 tags: [react, hooks]
 created: YYYY-MM-DD   # 追加日。履歴ページに使う。変えない

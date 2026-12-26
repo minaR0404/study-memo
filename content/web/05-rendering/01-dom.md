@@ -1,5 +1,6 @@
 ---
 title: DOM
+fullName: Document Object Model
 description: HTML をブラウザが読み込んで作る、要素のツリー。JS から操作できる。
 tags: [web, browser]
 created: 2026-12-26

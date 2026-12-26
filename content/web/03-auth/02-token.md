@@ -1,9 +1,10 @@
 ---
 title: トークン認証（JWT）
+fullName: JSON Web Token
 description: 本人情報を書き込んだ「通行証」を渡し、毎回それを見せる方式。
 tags: [web, auth]
 created: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/03-auth/01-session
   - web/02-http/04-header

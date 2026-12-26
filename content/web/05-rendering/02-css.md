@@ -1,5 +1,6 @@
 ---
 title: CSS
+fullName: Cascading Style Sheets
 description: HTML の要素に、色・大きさ・配置などの見た目を付ける言語。
 tags: [web, browser, css]
 created: 2026-12-26
