@@ -3,14 +3,14 @@ title: fetch
 description: APIにリクエストを送って、データを受け取る関数。
 tags: [javascript, 非同期]
 created: 2026-12-16
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/02-http/02-method
   - web/02-http/04-header
   - web/02-http/03-status-code
   - javascript/02-async/02-async-await
   - javascript/02-async/01-promise
-  - javascript/01-basics/05-json
+  - javascript/01-values-functions/05-json
 ---
 
 ## ポイント

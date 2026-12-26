@@ -3,11 +3,11 @@ title: ヘッダー
 description: リクエストやレスポンスに付ける追加情報。データの種類や認証情報など。
 tags: [web, http]
 created: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/02-http/01-request-response
   - javascript/02-async/03-fetch
-  - javascript/01-basics/05-json
+  - javascript/01-values-functions/05-json
   - web/02-http/05-cookie
   - web/03-auth/02-token
 ---

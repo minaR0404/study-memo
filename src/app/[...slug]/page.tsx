@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { flattenAll, getDoc, getTrail, getTree, href } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
 import { NoteLinks } from "@/components/NoteLinks";
-import { FolderList } from "@/components/FolderList";
+import { ChapterList } from "@/components/FolderList";
 
 // 全ページは generateStaticParams で事前生成されるため、instant検証は不要
 export const instant = false;
@@ -50,6 +50,7 @@ export default async function Page(props: PageProps<"/[...slug]">) {
         </nav>
 
         <h1 className="text-2xl font-bold tracking-tight lg:text-[2rem]">{node.title}</h1>
+        {node.description && <p className="mt-2 text-fg-2">{node.description}</p>}
 
         {node.isDir ? (
           <div className="mt-6">
@@ -58,11 +59,10 @@ export default async function Page(props: PageProps<"/[...slug]">) {
                 <Markdown>{doc.body}</Markdown>
               </div>
             )}
-            <FolderList nodes={node.children} />
+            <ChapterList nodes={node.children} />
           </div>
         ) : (
           <>
-            {node.description && <p className="mt-2 text-fg-2">{node.description}</p>}
             <hr className="mt-8 border-line" />
             <div className="mt-8">
               <Markdown>{doc.body}</Markdown>

@@ -9,16 +9,16 @@ check:
   - q: await は何を待っている？
     a: Promise（通信などの結果）が届くのを待っている。
 notes:
-  - react/02-hooks/02-use-effect
-  - react/03-practice/01-fetch-data
+  - react/05-effect-data/01-use-effect
+  - react/05-effect-data/02-fetch-data
   - javascript/02-async/03-fetch
   - javascript/02-async/02-async-await
   - javascript/02-async/01-promise
-  - react/01-basics/06-state
-  - react/02-hooks/01-use-state
-  - react/01-basics/07-render
-  - react/01-basics/10-conditional
-  - typescript/02-reading-types/01-generics
+  - react/02-state-render/01-state
+  - react/02-state-render/02-use-state
+  - react/02-state-render/03-render
+  - react/03-display/01-conditional
+  - typescript/01-writing-types/06-generics
 ---
 
 ## 案件ではこう使う

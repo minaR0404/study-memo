@@ -13,7 +13,7 @@ export function ColumnView({ tree }: { tree: Node[] }) {
   const params = useSearchParams();
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // 選択中のパスは URL (?p=react/01-basics) に持たせる → 戻ってきても復元される
+  // 選択中のパスは URL (?p=react/02-state-render) に持たせる → 戻ってきても復元される
   const segments = (params.get("p") ?? "").split("/").filter(Boolean);
 
   const columns: Node[][] = [tree];
@@ -61,7 +61,16 @@ export function ColumnView({ tree }: { tree: Node[] }) {
                         : "text-fg-2 hover:bg-hover hover:text-fg"
                   }`}
                 >
-                  <span className="flex-1 truncate">{node.title}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate">{node.title}</span>
+                    {node.description && (
+                      <span
+                        className={`mt-0.5 line-clamp-2 text-xs leading-snug font-normal ${isTip ? "opacity-85" : "text-muted"}`}
+                      >
+                        {node.description}
+                      </span>
+                    )}
+                  </span>
                   {node.isDir && (
                     <svg width="10" height="10" viewBox="0 0 10 10" className="shrink-0 opacity-50">
                       <path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.4" />

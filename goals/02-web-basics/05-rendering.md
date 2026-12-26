@@ -10,7 +10,7 @@ check:
     a: その部品だけ Client Component にして、残りは Server Component のままにする。
 notes:
   - web/05-rendering/02-csr-ssr-ssg
-  - nextjs/01-basics/03-server-client-components
+  - nextjs/03-server-client/01-server-client-components
   - web/05-rendering/03-hydration
 ---
 

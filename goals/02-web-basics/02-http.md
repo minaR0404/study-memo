@@ -14,7 +14,7 @@ notes:
   - web/02-http/04-header
   - web/02-http/01-request-response
   - javascript/02-async/03-fetch
-  - javascript/01-basics/05-json
+  - javascript/01-values-functions/05-json
   - web/02-http/07-rest
   - web/02-http/06-cache
 ---
