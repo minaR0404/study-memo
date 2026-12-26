@@ -5,6 +5,8 @@ tags: [web, browser]
 created: 2026-12-24
 updated: 2026-12-26
 related:
+  - web/05-rendering/01-dom
+  - web/05-rendering/02-css
   - web/02-http/01-request-response
   - react/02-state-render/03-render
 ---

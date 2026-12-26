@@ -3,11 +3,11 @@ title: TCP
 description: データを、抜けなく順番どおりに届けるための通信の決まり。
 tags: [web, network]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/01-network/02-ip-address
   - web/01-network/01-url
-  - web/01-network/05-https
+  - web/01-network/07-https
   - web/02-http/01-request-response
 ---
 

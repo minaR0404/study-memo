@@ -13,9 +13,13 @@ notes:
   - web/01-network/02-ip-address
   - web/01-network/03-dns
   - web/01-network/04-tcp
-  - web/01-network/05-https
+  - web/01-network/05-tls
+  - web/01-network/06-certificate
+  - web/01-network/07-https
   - web/02-http/01-request-response
-  - web/05-rendering/01-browser-paint
+  - web/05-rendering/01-dom
+  - web/05-rendering/02-css
+  - web/05-rendering/03-browser-paint
 ---
 
 ## 流れ

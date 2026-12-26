@@ -3,8 +3,10 @@ title: HTTPS
 description: HTTP の通信を暗号化して、のぞき見や書き換えを防ぐ仕組み。
 tags: [web, network, security]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 related:
+  - web/01-network/05-tls
+  - web/01-network/06-certificate
   - web/01-network/04-tcp
   - web/02-http/01-request-response
   - web/01-network/01-url
@@ -12,7 +14,7 @@ related:
 
 ## ポイント
 
-- 通信の中身を**暗号化**する（この仕組みを TLS と呼ぶ）
+- 通信の中身を**暗号化**する（この仕組みを **TLS** と呼ぶ）
 - **証明書**で、本物のサーバーにつながっているか確認する
 - HTTP のやり取り自体は同じ。URL が `https://` になり、ポートは 443
 

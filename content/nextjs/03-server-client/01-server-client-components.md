@@ -5,13 +5,13 @@ tags: [nextjs]
 created: 2026-12-14
 updated: 2026-12-26
 related:
-  - web/05-rendering/02-csr-ssr-ssg
+  - web/05-rendering/04-csr-ssr-ssg
   - react/02-state-render/03-render
   - react/02-state-render/02-use-state
   - react/04-event-form/01-event
   - javascript/02-async/02-async-await
   - react/05-effect-data/02-fetch-data
-  - web/05-rendering/03-hydration
+  - web/05-rendering/05-hydration
 ---
 
 ## ポイント

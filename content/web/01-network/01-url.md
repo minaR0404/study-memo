@@ -3,11 +3,11 @@ title: URL
 description: どのサーバーの、どのデータが欲しいかを表す住所。
 tags: [web]
 created: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - web/01-network/03-dns
   - web/04-security/01-origin
-  - web/01-network/05-https
+  - web/01-network/07-https
 ---
 
 ## ポイント
