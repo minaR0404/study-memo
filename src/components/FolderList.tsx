@@ -26,7 +26,7 @@ export function FolderList({ nodes }: { nodes: Node[] }) {
   );
 }
 
-/** トピックのページ用: 章ごとに見出しと説明を出し、中のページまで見渡せるようにする */
+/** ホームとトピックのページ用: フォルダごとに見出しと説明を出し、1つ下の階層まで見渡せるようにする */
 export function ChapterList({ nodes }: { nodes: Node[] }) {
   const chapters = nodes.filter((n) => n.isDir);
   const pages = nodes.filter((n) => !n.isDir);
